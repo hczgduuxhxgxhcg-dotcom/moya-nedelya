@@ -232,7 +232,7 @@ const vi=d=>(idx(d)-CF.start+7)%7;
 const hid=d=>CF.hide.includes(idx(d));
 const vis=(d,dir)=>{for(let i=0;i<7&&hid(d);i++)d=addDays(d,dir||1);return d};
 const dow2d=i=>addDays(vstart(cur),(i-CF.start+7)%7);
-const EN={'Заметка':'Note','Начало':'Start','Конец':'End','Цвет':'Color','Отключить эту заметку':'Disable this note','Уведомления не будут отправляться, пока заметка отключена':'No notifications are sent while the note is disabled','Удалить':'Delete','Отмена':'Cancel','Сохранить':'Save','Настройки':'Settings','Язык':'Language','Выберите язык приложения.':'Choose the app language.','Оформление':'Appearance','Выберите, как будет выглядеть приложение.':'Choose how the app looks.','Автоматически (как на устройстве)':'Automatic (device setting)','Тёмное':'Dark','Светлое':'Light','Первый день недели':'First day of the week','Выберите, с какого дня начинается ваша неделя.':'Choose which day your week starts on.','Выходные':'Days off','Отключите день, который вам не нужен — он исчезнет из календаря (заметки на нём сохранятся, не удалятся).':'Turn off a day you do not need. It disappears from the calendar (its notes are kept, not deleted).','Суббота':'Saturday','Воскресенье':'Sunday','Уведомления':'Notifications','Напоминания приходят, пока приложение открыто.':'Reminders arrive while the app is open.','Напоминания':'Reminders','Разрешить уведомления':'Allow notifications','Цвет акцента':'Accent color','Новые заметки':'New notes','Значения по умолчанию при создании заметки.':'Defaults when creating a note.','Длительность':'Duration','Напоминание о начале':'Start reminder','Новые недели':'New weeks','Переносить расписание':'Copy the schedule','Новая неделя копирует задачи предыдущей. Если выключить, новые недели будут пустыми.':'A new week copies the previous one. If off, new weeks start empty.','Резервная копия':'Backup','Данные хранятся только в этом браузере. Сохраните копию в файл, чтобы не потерять их.':'Data is stored only in this browser. Save a copy to a file so you do not lose it.','Сохранить в файл':'Save to file','Загрузить из файла':'Load from file','Опасная зона':'Danger zone','Удалит все заметки на всех неделях. Это нельзя отменить.':'Deletes every note on every week. This cannot be undone.','Удалить все данные':'Delete all data','Свободный день':'Free day','Нажмите «+», чтобы добавить задачу':'Tap + to add a task','Не удалось сохранить изменения':'Could not save changes','Не удалось загрузить неделю':'Could not load the week','Хранилище недоступно: задачи не сохранятся после закрытия':'Storage unavailable: tasks will not be saved','Новая заметка':'New note','Редактирование':'Editing','Браузер не поддерживает уведомления':'This browser does not support notifications','Уведомления запрещены в браузере':'Notifications are blocked in the browser','Напоминания приходят, пока приложение открыто':'Reminders arrive while the app is open','Изменить':'Edit','Копировать в…':'Copy to…','Переместить в…':'Move to…','Точно удалить?':'Delete for sure?','Точно?':'Sure?','Скопировано:':'Copied:','Перенесено:':'Moved:','Окончание':'Ends','Без напоминания':'No reminder','В момент':'At the time','За 5 мин':'5 min before','За 15 мин':'15 min before','За 30 мин':'30 min before','За 1 час':'1 hour before','например, Отправить отчёт':'e.g. Send the report','мин':'min','Разрешены':'Allowed','Запрещены в настройках браузера':'Blocked in browser settings','Ещё не разрешены':'Not allowed yet','Не поддерживается в этом браузере':'Not supported in this browser','Данные загружены':'Data loaded','Не удалось прочитать файл':'Could not read the file','Это заменит все данные. Продолжить?':'This replaces all data. Continue?','Точно удалить всё?':'Delete everything?','Все данные удалены':'All data deleted','Файл сохранён':'File saved','Хранилище: браузер (IndexedDB), данные сохраняются':'Storage: browser (IndexedDB), data is saved','Хранилище: браузер (localStorage), данные сохраняются':'Storage: browser (localStorage), data is saved','Хранилище недоступно: данные не сохраняются':'Storage unavailable: data is not saved'};
+const EN={'Заметка':'Note','Начало':'Start','Конец':'End','Цвет':'Color','Отключить эту заметку':'Disable this note','Уведомления не будут отправляться, пока заметка отключена':'No notifications are sent while the note is disabled','Удалить':'Delete','Отмена':'Cancel','Сохранить':'Save','Настройки':'Settings','Язык':'Language','Выберите язык приложения.':'Choose the app language.','Оформление':'Appearance','Выберите, как будет выглядеть приложение.':'Choose how the app looks.','Автоматически (как на устройстве)':'Automatic (device setting)','Тёмное':'Dark','Светлое':'Light','Первый день недели':'First day of the week','Выберите, с какого дня начинается ваша неделя.':'Choose which day your week starts on.','Выходные':'Days off','Отключите день, который вам не нужен — он исчезнет из календаря (заметки на нём сохранятся, не удалятся).':'Turn off a day you do not need. It disappears from the calendar (its notes are kept, not deleted).','Суббота':'Saturday','Воскресенье':'Sunday','Уведомления':'Notifications','Напоминания приходят, пока приложение открыто.':'Reminders arrive while the app is open.','Напоминания':'Reminders','Разрешить уведомления':'Allow notifications','Цвет акцента':'Accent color','Новые заметки':'New notes','Значения по умолчанию при создании заметки.':'Defaults when creating a note.','Длительность':'Duration','Напоминание о начале':'Start reminder','Новые недели':'New weeks','Переносить расписание':'Copy the schedule','Новая неделя копирует задачи предыдущей. Если выключить, новые недели будут пустыми.':'A new week copies the previous one. If off, new weeks start empty.','Резервная копия':'Backup','Данные хранятся только в этом браузере. Сохраните копию в файл, чтобы не потерять их.':'Data is stored only in this browser. Save a copy to a file so you do not lose it.','Сохранить в файл':'Save to file','Загрузить из файла':'Load from file','Опасная зона':'Danger zone','Удалит все заметки на всех неделях. Это нельзя отменить.':'Deletes every note on every week. This cannot be undone.','Удалить все данные':'Delete all data','Свободный день':'Free day','Нажмите «+», чтобы добавить задачу':'Tap + to add a task','Не удалось сохранить изменения':'Could not save changes','Не удалось загрузить неделю':'Could not load the week','Хранилище недоступно: задачи не сохранятся после закрытия':'Storage unavailable: tasks will not be saved','Новая заметка':'New note','Редактирование':'Editing','Браузер не поддерживает уведомления':'This browser does not support notifications','Уведомления запрещены в браузере':'Notifications are blocked in the browser','Напоминания приходят, пока приложение открыто':'Reminders arrive while the app is open','Изменить':'Edit','Копировать в…':'Copy to…','Переместить в…':'Move to…','Точно удалить?':'Delete for sure?','Точно?':'Sure?','Скопировано:':'Copied:','Перенесено:':'Moved:','Окончание':'Ends','Без напоминания':'No reminder','В момент':'At the time','За 5 мин':'5 min before','За 15 мин':'15 min before','За 30 мин':'30 min before','За 1 час':'1 hour before','например, Отправить отчёт':'e.g. Send the report','мин':'min','Разрешены':'Allowed','Запрещены в настройках браузера':'Blocked in browser settings','Ещё не разрешены':'Not allowed yet','Не поддерживается в этом браузере':'Not supported in this browser','Данные загружены':'Data loaded','Не удалось прочитать файл':'Could not read the file','Это заменит все данные. Продолжить?':'This replaces all data. Continue?','Точно удалить всё?':'Delete everything?','Все данные удалены':'All data deleted','Файл сохранён':'File saved','Хранилище: память браузера (localStorage), данные сохраняются':'Storage: browser memory (localStorage), data is saved','Хранилище недоступно: данные не сохраняются':'Storage unavailable: data is not saved'};
 const T=s=>CF.lang==='en'&&EN[s]||s;
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 function initLoc(){
@@ -248,87 +248,50 @@ const I={set:S('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r
 $('#add').innerHTML=I.add;$('#pw').innerHTML=I.bk;$('#nw').innerHTML=I.ch;$('#gear').innerHTML=I.set;$('#sback').innerHTML=I.bk;
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
 
-/* ---------- Хранилище ---------- */
-const rq=q=>new Promise((res,rej)=>{q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
-const fin=tx=>new Promise((res,rej)=>{tx.oncomplete=res;tx.onerror=tx.onabort=()=>rej(tx.error||new Error('tx'))});
-/* Миграция: старое поле time становится окончанием, начало = окончание − 1 час. Возвращает true, если задача изменена */
+/* ---------- Хранилище: localStorage (ключ planner_tasks) ---------- */
+/* Миграция: старое поле time становится окончанием, начало = окончание − 1 час */
 function norm(t){
-  let ch=false;
-  if(t.time!==undefined&&!t.end){t.end=t.time;t.start=fm(Math.max(0,tm(t.time)-60));delete t.time;ch=true}
-  if(t.c===undefined){t.c=1;ch=true}
-  if(t.rs===undefined){t.rs='none';t.re='none';t.off=false;ch=true}
-  return ch;
+  if(t.time!==undefined&&!t.end){t.end=t.time;t.start=fm(Math.max(0,tm(t.time)-60));delete t.time}
+  if(t.c===undefined)t.c=1;
+  if(t.rs===undefined){t.rs='none';t.re='none';t.off=false}
 }
-const Store={
-  ok:false,mode:'none',db:null,mem:{t:new Map(),m:new Set()},
-  async init(){
-    try{
-      this.db=await new Promise((res,rej)=>{
-        const o=indexedDB.open('planner',1);
-        o.onupgradeneeded=()=>{const d=o.result;d.createObjectStore('tasks',{keyPath:'id'}).createIndex('week','week');d.createObjectStore('meta',{keyPath:'week'})};
-        o.onsuccess=()=>res(o.result);o.onerror=()=>rej(o.error);o.onblocked=()=>rej(new Error('blocked'));
-      });
-      this.ok=true;this.mode='idb';
-    }catch(e){
-      this.ok=false;this.mode='none';
-      try{
-        localStorage.setItem('planner.t','1');localStorage.removeItem('planner.t');this.mode='ls';
-        const j=JSON.parse(localStorage.getItem('planner.data')||'null');
-        if(j){this.mem.t=new Map(j.tasks.map(t=>[t.id,t]));this.mem.m=new Set(j.weeks)}
-      }catch(e2){}
-    }
-    return this.ok;
-  },
-  io(tx){
-    if(!this.ok){const m=this.mem;return{weeks:async()=>[...m.m],tasks:async w=>[...m.t.values()].filter(t=>t.week===w),put:t=>m.t.set(t.id,t),del:id=>m.t.delete(id),mark:w=>m.m.add(w)}}
-    const ts=tx.objectStore('tasks'),ms=tx.objectStore('meta');
-    return{weeks:()=>rq(ms.getAllKeys()),tasks:w=>rq(ts.index('week').getAll(w)),put:t=>ts.put(t),del:id=>ts.delete(id),mark:w=>ms.put({week:w})};
-  },
-  saveMem(){try{localStorage.setItem('planner.data',JSON.stringify({tasks:[...this.mem.t.values()],weeks:[...this.mem.m]}))}catch(e){}},
-  /* Новая неделя создаётся один раз как копия ближайшей предыдущей */
-  async week(w){
-    const tx=this.ok?this.db.transaction(['tasks','meta'],'readwrite'):null,done=tx?fin(tx):null,io=this.io(tx);
-    const ks=await io.weeks();
-    if(!ks.includes(w)){
-      const prev=ks.filter(k=>k<w).sort().pop();
-      if(prev&&CF.copy){
-        const n=Math.round((parse(w)-parse(prev))/6048e5);
-        for(const t of await io.tasks(prev)){const c={...t,id:uid(),week:w,date:key(addDays(parse(t.date),7*n))};norm(c);io.put(c)}
-      }
-      io.mark(w);
-    }
-    const out=await io.tasks(w);
-    out.forEach(t=>{if(norm(t))io.put(t)});
-    if(done)await done;else this.saveMem();
-    return out.sort((a,b)=>a.o-b.o);
-  },
-  async write(f){
-    if(!this.ok){f(this.io());this.saveMem();return}
-    const tx=this.db.transaction(['tasks','meta'],'readwrite'),done=fin(tx);f(this.io(tx));await done;
-  },
-  put(t){return this.write(io=>io.put(t))},
-  del(id){return this.write(io=>io.del(id))},
-  async dump(){
-    if(!this.ok)return{tasks:[...this.mem.t.values()],weeks:[...this.mem.m]};
-    const tx=this.db.transaction(['tasks','meta']),a=rq(tx.objectStore('tasks').getAll()),b=rq(tx.objectStore('meta').getAllKeys());
-    return{tasks:await a,weeks:await b};
-  },
-  async replace(d){
-    if(!this.ok){this.mem.t=new Map(d.tasks.map(t=>[t.id,t]));this.mem.m=new Set(d.weeks);this.saveMem();return}
-    const tx=this.db.transaction(['tasks','meta'],'readwrite'),done=fin(tx),ts=tx.objectStore('tasks'),ms=tx.objectStore('meta');
-    ts.clear();ms.clear();d.tasks.forEach(t=>ts.put(t));d.weeks.forEach(w=>ms.put({week:w}));await done;
+const ISO=/^\d{4}-\d\d-\d\d$/,HM=/^\d\d:\d\d$/;
+const cleanTasks=a=>(Array.isArray(a)?a:[]).filter(t=>t&&typeof t.id==='string'&&typeof t.title==='string'&&ISO.test(t.date)&&ISO.test(t.week))
+  .map(t=>{try{norm(t)}catch(e){}return t}).filter(t=>HM.test(t.start)&&HM.test(t.end))
+  .map(t=>{if(!(t.c>=0&&t.c<8))t.c=1;if(typeof t.o!=='number')t.o=0;return t});
+let tasks=[],doneWeeks=[],storageOk=true;
+/* Сохраняет весь массив задач целиком. quiet=true — без сообщения об ошибке */
+function saveTasks(quiet){
+  try{
+    localStorage.setItem('planner_tasks',JSON.stringify(tasks));
+    localStorage.setItem('planner_weeks',JSON.stringify(doneWeeks));
+    return true;
+  }catch(e){if(quiet!==true)toast(T('Не удалось сохранить изменения'));return false}
+}
+(function loadAll(){
+  let a='[]',b='[]';
+  try{
+    a=localStorage.getItem('planner_tasks')||'[]';b=localStorage.getItem('planner_weeks')||'[]';
+    localStorage.setItem('planner_check','1');localStorage.removeItem('planner_check');
+  }catch(e){storageOk=false}
+  try{tasks=cleanTasks(JSON.parse(a))}catch(e){tasks=[];try{localStorage.setItem('planner_tasks_bak',a)}catch(_){}}
+  let w=[];try{w=JSON.parse(b)}catch(e){}
+  doneWeeks=[...new Set([...(Array.isArray(w)?w.filter(x=>ISO.test(x)):[]),...tasks.map(t=>t.week)])];
+})();
+/* Новая неделя создаётся один раз как копия ближайшей предыдущей */
+function ensureWeek(w){
+  if(doneWeeks.includes(w))return;
+  const prev=doneWeeks.filter(k=>k<w).sort().pop();
+  if(prev&&CF.copy){
+    const n=Math.round((parse(w)-parse(prev))/6048e5);
+    tasks.filter(t=>t.week===prev).forEach(t=>{const c={...t,id:uid(),week:w,date:key(addDays(parse(t.date),7*n))};tasks.push(c)});
   }
-};
-const persist=f=>Promise.resolve().then(f).catch(()=>toast(T('Не удалось сохранить изменения')));
+  doneWeeks.push(w);saveTasks();
+}
 
 /* ---------- Состояние ---------- */
-const weeks=new Map(),wp=new Map();
-const loadWeek=w=>{
-  if(!wp.has(w))wp.set(w,Store.week(w).then(a=>(weeks.set(w,a),a)).catch(e=>{wp.delete(w);throw e}));
-  return wp.get(w);
-};
-const dayTasks=d=>(weeks.get(wk(d))||[]).filter(t=>t.date===key(d)).sort((a,b)=>tm(a.start)-tm(b.start)||a.o-b.o);
-const loadFor=d=>Promise.all([loadWeek(wk(vstart(d))),loadWeek(wk(addDays(vstart(d),6)))]);
+const dayTasks=d=>tasks.filter(t=>t.date===key(d)).sort((a,b)=>tm(a.start)-tm(b.start)||a.o-b.o);
+const ensureFor=d=>{ensureWeek(wk(vstart(d)));ensureWeek(wk(addDays(vstart(d),6)))};
 let cur=vis(today(),1),pane,busy=false,sheetOpen=false,editing=null;
 const stage=$('#stage'),sheet=$('#sheet'),scrim=$('#scrim'),ti=$('#ti');
 
@@ -370,7 +333,7 @@ function renderList(p,flash){
 /* ---------- Переходы между днями и неделями ---------- */
 async function goTo(date,dir){
   if(busy||sheetOpen)return;busy=true;
-  try{await loadFor(date)}catch(e){toast(T('Не удалось загрузить неделю'));busy=false;snapBack();return}
+  try{ensureFor(date)}catch(e){toast(T('Не удалось загрузить неделю'));busy=false;snapBack();return}
   const old=pane,np=buildPane(date);stage.append(np);
   const cs=getComputedStyle(old),ox=new DOMMatrix(cs.transform).m41,oo=+cs.opacity,w=stage.clientWidth*.35;
   const wc=key(vstart(date))!==key(vstart(cur));cur=date;pane=np;chrome(wc?dir:0);
@@ -446,15 +409,16 @@ $('#pscr').onclick=hidePop;
 $('#pw').onclick=()=>goWeek(-1);$('#nw').onclick=()=>goWeek(1);
 function doDelete(t){
   const li=$(`.task[data-id="${t.id}"]`,pane);if(li)li.classList.add('out');
-  setTimeout(()=>{const a=weeks.get(t.week),k=a.indexOf(t);if(k>-1)a.splice(k,1);persist(()=>Store.del(t.id));renderList(pane)},230);
+  const k=tasks.indexOf(t);if(k>-1)tasks.splice(k,1);saveTasks();
+  setTimeout(()=>renderList(pane),230);
 }
 const nextO=d=>{const a=dayTasks(d);return a.length?Math.max(...a.map(x=>x.o))+1:0};
 function taskMenu(btn,t){
   const dayName=i=>DAYS[(i+1)%7];
-  const copyTo=i=>{const d=dow2d(i),c={...t,id:uid(),week:wk(d),date:key(d),o:nextO(d)};weeks.get(c.week).push(c);persist(()=>Store.put(c));toast(`${T('Скопировано:')} ${dayName(i)}`)};
+  const copyTo=i=>{const d=dow2d(i),c={...t,id:uid(),week:wk(d),date:key(d),o:nextO(d)};tasks.push(c);saveTasks();toast(`${T('Скопировано:')} ${dayName(i)}`)};
   const moveTo=i=>{
-    const d=dow2d(i),o=nextO(d),a=weeks.get(t.week);a.splice(a.indexOf(t),1);
-    t.week=wk(d);t.date=key(d);t.o=o;weeks.get(t.week).push(t);persist(()=>Store.put(t));
+    const d=dow2d(i),o=nextO(d);
+    t.week=wk(d);t.date=key(d);t.o=o;saveTasks();
     const li=$(`.task[data-id="${t.id}"]`,pane);if(li)li.classList.add('out');
     setTimeout(()=>renderList(pane),230);toast(`${T('Перенесено:')} ${dayName(i)}`);
   };
@@ -596,8 +560,8 @@ $('#save').onclick=()=>{
   if(!valid())return;
   const f={title:ti.value.trim().replace(/\s+/g,' '),...st};let t=editing;
   if(t)Object.assign(t,f);
-  else{const day=dayTasks(cur);t={id:uid(),week:wk(cur),date:key(cur),o:day.length?Math.max(...day.map(x=>x.o))+1:0,...f};weeks.get(t.week).push(t)}
-  persist(()=>Store.put(t));closeSheet();renderList(pane,t.id);
+  else{const day=dayTasks(cur);t={id:uid(),week:wk(cur),date:key(cur),o:day.length?Math.max(...day.map(x=>x.o))+1:0,...f};tasks.push(t)}
+  saveTasks();closeSheet();renderList(pane,t.id);
 };
 $('#add').onclick=()=>openSheet(null);
 addEventListener('keydown',e=>{
@@ -615,7 +579,7 @@ function syncSettings(){
   $('#cStart').innerHTML=[0,1,2,3,4,5,6].map(k=>`<button class="chip${CF.start===k?' on':''}" data-k="${k}">${DSH[(k+1)%7]}</button>`).join('');
   tg('#hSat',!CF.hide.includes(5));tg('#hSun',!CF.hide.includes(6));tg('#cNotif',CF.notif);tg('#cCopy',CF.copy);
   $('#permSt').textContent=permText();
-  $('#stSt').textContent=T(Store.mode==='idb'?'Хранилище: браузер (IndexedDB), данные сохраняются':Store.mode==='ls'?'Хранилище: браузер (localStorage), данные сохраняются':'Хранилище недоступно: данные не сохраняются');
+  $('#stSt').textContent=T(storageOk?'Хранилище: память браузера (localStorage), данные сохраняются':'Хранилище недоступно: данные не сохраняются');
   sw2('#cAcc',ACC,CF.acc);sw2('#cDcol',COL,CF.dcol);
   $('#cDur').innerHTML=[30,45,60,90,120].map(n=>`<option value="${n}">${n} ${T('мин')}</option>`).join('');$('#cDur').value=CF.dur;
   fill($('#cRem'));$('#cRem').value=CF.drem;
@@ -638,7 +602,7 @@ function applyCfg(){
 async function refreshView(){
   while(busy)await new Promise(r=>setTimeout(r,50));
   busy=true;
-  try{cur=vis(cur,1);await loadFor(cur);const np=buildPane(cur);pane.replaceWith(np);pane=np;chrome(0)}catch(e){toast(T('Не удалось загрузить неделю'))}
+  try{cur=vis(cur,1);ensureFor(cur);const np=buildPane(cur);pane.replaceWith(np);pane=np;chrome(0)}catch(e){toast(T('Не удалось загрузить неделю'))}
   busy=false;
 }
 const change=(k,v,view)=>{CF[k]=v;saveCF();applyCfg();if(view)refreshView()};
@@ -673,24 +637,23 @@ async function saveFile(name,text){
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return true;
 }
 $('#bExp').onclick=async()=>{
-  try{const d=await Store.dump();if(await saveFile(`planner-backup-${key(new Date())}.json`,JSON.stringify({app:'planner',v:1,cfg:CF,...d})))toast(T('Файл сохранён'))}
+  try{if(await saveFile(`planner-backup-${key(new Date())}.json`,JSON.stringify({app:'planner',v:1,cfg:CF,tasks,weeks:doneWeeks})))toast(T('Файл сохранён'))}
   catch(e){toast(T('Не удалось сохранить изменения'))}
 };
 twoStep('#bImp','Это заменит все данные. Продолжить?',()=>$('#fImp').click());
 $('#fImp').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   try{
-    const d=JSON.parse(await f.text()),ok=/^\d{4}-\d\d-\d\d$/,tk=/^\d\d:\d\d$/;
-    const tasks=(Array.isArray(d.tasks)?d.tasks:[]).filter(t=>t&&typeof t.id==='string'&&typeof t.title==='string'&&ok.test(t.date)&&ok.test(t.week)).map(t=>{norm(t);return t}).filter(t=>tk.test(t.start)&&tk.test(t.end));
-    tasks.forEach(t=>{if(!(t.c>=0&&t.c<8))t.c=1;if(typeof t.o!=='number')t.o=0});
-    const wks=[...new Set([...(Array.isArray(d.weeks)?d.weeks:[]).filter(w=>ok.test(w)),...tasks.map(t=>t.week)])];
-    await Store.replace({tasks,weeks:wks});
+    const d=JSON.parse(await f.text());
+    tasks=cleanTasks(d.tasks);
+    doneWeeks=[...new Set([...(Array.isArray(d.weeks)?d.weeks:[]).filter(w=>ISO.test(w)),...tasks.map(t=>t.week)])];
+    saveTasks();
     if(d.cfg&&typeof d.cfg==='object'){CF={...CF0,...d.cfg};fixCF();saveCF()}
-    weeks.clear();wp.clear();applyCfg();await refreshView();toast(T('Данные загружены'));
+    applyCfg();await refreshView();toast(T('Данные загружены'));
   }catch(err){toast(T('Не удалось прочитать файл'))}
 };
 twoStep('#bWipe','Точно удалить всё?',async()=>{
-  try{await Store.replace({tasks:[],weeks:[]});weeks.clear();wp.clear();await refreshView();toast(T('Все данные удалены'))}catch(e){toast(T('Не удалось сохранить изменения'))}
+  try{tasks=[];doneWeeks=[];saveTasks();await refreshView();toast(T('Все данные удалены'))}catch(e){toast(T('Не удалось сохранить изменения'))}
 });
 
 /* ---------- Напоминания (пока приложение открыто) ---------- */
@@ -698,7 +661,7 @@ const fired=new Set();
 setInterval(()=>{
   if(!CF.notif||!('Notification' in window)||Notification.permission!=='granted'||$('#tp').classList.contains('on'))return;
   const n=new Date(),nm=n.getHours()*60+n.getMinutes(),dk=key(n);
-  (weeks.get(wk(n))||[]).filter(t=>t.date===dk&&!t.off).forEach(t=>[['start',t.rs],['end',t.re]].forEach(([f,r])=>{
+  tasks.filter(t=>t.date===dk&&!t.off).forEach(t=>[['start',t.rs],['end',t.re]].forEach(([f,r])=>{
     if(r==='none'||r==null)return;
     const at=tm(t[f])-(+r),id=t.id+f+dk;
     if(nm>=at&&nm<at+2&&!fired.has(id)){fired.add(id);try{new Notification(t.title,{body:`${f==='start'?T('Начало'):T('Окончание')} ${t[f]}`})}catch(e){}}
@@ -708,13 +671,17 @@ setInterval(()=>{
 /* ---------- Запуск ---------- */
 (async()=>{
   applyCfg();
-  await Store.init();syncSettings();
+  syncSettings();
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-  try{await loadFor(cur);await loadWeek(wk(today()))}catch(e){weeks.set(wk(cur),[])}
+  try{ensureFor(cur);ensureWeek(wk(today()))}catch(e){}
   pane=buildPane(cur);stage.append(pane);chrome(0);
   pane.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.22,.8,.2,1)'});
-  if(Store.mode==='none')toast(T('Хранилище недоступно: задачи не сохранятся после закрытия'));
+  if(!storageOk)toast(T('Хранилище недоступно: задачи не сохранятся после закрытия'));
 })();
+/* Принудительное сохранение при закрытии вкладки или приложения */
+window.addEventListener('beforeunload',()=>saveTasks(true));
+window.addEventListener('pagehide',()=>saveTasks(true));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveTasks(true)});
 </script>
 </body>
 </html>
