@@ -190,7 +190,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;str
       <span class="fl">Цвет</span><div class="cols" id="cDcol"></div></div>
     <div class="card"><h3>Новые недели</h3><div class="row"><div>Переносить расписание<small>Новая неделя копирует задачи предыдущей. Если выключить, новые недели будут пустыми.</small></div><button class="sw" id="cCopy" role="switch" aria-checked="true"></button></div></div>
     <div class="card"><h3>Резервная копия</h3><p>Данные хранятся только в этом браузере. Сохраните копию в файл, чтобы не потерять их.</p>
-      <div class="ft"><button class="btn" id="bExp">Сохранить в файл</button><button class="btn" id="bImp">Загрузить из файла</button></div><input type="file" id="fImp" accept=".json,application/json" hidden></div>
+      <div class="ft"><button class="btn" id="bExp">Сохранить в файл</button><button class="btn" id="bImp">Загрузить из файла</button></div><input type="file" id="fImp" accept=".json,application/json" hidden><p id="stSt" style="margin:10px 0 0"></p></div>
     <div class="card"><h3>Опасная зона</h3><p>Удалит все заметки на всех неделях. Это нельзя отменить.</p><button class="btn dg wide" id="bWipe">Удалить все данные</button></div>
   </div>
 </section>
@@ -232,7 +232,7 @@ const vi=d=>(idx(d)-CF.start+7)%7;
 const hid=d=>CF.hide.includes(idx(d));
 const vis=(d,dir)=>{for(let i=0;i<7&&hid(d);i++)d=addDays(d,dir||1);return d};
 const dow2d=i=>addDays(vstart(cur),(i-CF.start+7)%7);
-const EN={'Заметка':'Note','Начало':'Start','Конец':'End','Цвет':'Color','Отключить эту заметку':'Disable this note','Уведомления не будут отправляться, пока заметка отключена':'No notifications are sent while the note is disabled','Удалить':'Delete','Отмена':'Cancel','Сохранить':'Save','Настройки':'Settings','Язык':'Language','Выберите язык приложения.':'Choose the app language.','Оформление':'Appearance','Выберите, как будет выглядеть приложение.':'Choose how the app looks.','Автоматически (как на устройстве)':'Automatic (device setting)','Тёмное':'Dark','Светлое':'Light','Первый день недели':'First day of the week','Выберите, с какого дня начинается ваша неделя.':'Choose which day your week starts on.','Выходные':'Days off','Отключите день, который вам не нужен — он исчезнет из календаря (заметки на нём сохранятся, не удалятся).':'Turn off a day you do not need. It disappears from the calendar (its notes are kept, not deleted).','Суббота':'Saturday','Воскресенье':'Sunday','Уведомления':'Notifications','Напоминания приходят, пока приложение открыто.':'Reminders arrive while the app is open.','Напоминания':'Reminders','Разрешить уведомления':'Allow notifications','Цвет акцента':'Accent color','Новые заметки':'New notes','Значения по умолчанию при создании заметки.':'Defaults when creating a note.','Длительность':'Duration','Напоминание о начале':'Start reminder','Новые недели':'New weeks','Переносить расписание':'Copy the schedule','Новая неделя копирует задачи предыдущей. Если выключить, новые недели будут пустыми.':'A new week copies the previous one. If off, new weeks start empty.','Резервная копия':'Backup','Данные хранятся только в этом браузере. Сохраните копию в файл, чтобы не потерять их.':'Data is stored only in this browser. Save a copy to a file so you do not lose it.','Сохранить в файл':'Save to file','Загрузить из файла':'Load from file','Опасная зона':'Danger zone','Удалит все заметки на всех неделях. Это нельзя отменить.':'Deletes every note on every week. This cannot be undone.','Удалить все данные':'Delete all data','Свободный день':'Free day','Нажмите «+», чтобы добавить задачу':'Tap + to add a task','Не удалось сохранить изменения':'Could not save changes','Не удалось загрузить неделю':'Could not load the week','Хранилище недоступно: задачи не сохранятся после закрытия':'Storage unavailable: tasks will not be saved','Новая заметка':'New note','Редактирование':'Editing','Браузер не поддерживает уведомления':'This browser does not support notifications','Уведомления запрещены в браузере':'Notifications are blocked in the browser','Напоминания приходят, пока приложение открыто':'Reminders arrive while the app is open','Изменить':'Edit','Копировать в…':'Copy to…','Переместить в…':'Move to…','Точно удалить?':'Delete for sure?','Точно?':'Sure?','Скопировано:':'Copied:','Перенесено:':'Moved:','Окончание':'Ends','Без напоминания':'No reminder','В момент':'At the time','За 5 мин':'5 min before','За 15 мин':'15 min before','За 30 мин':'30 min before','За 1 час':'1 hour before','например, Отправить отчёт':'e.g. Send the report','мин':'min','Разрешены':'Allowed','Запрещены в настройках браузера':'Blocked in browser settings','Ещё не разрешены':'Not allowed yet','Не поддерживается в этом браузере':'Not supported in this browser','Данные загружены':'Data loaded','Не удалось прочитать файл':'Could not read the file','Это заменит все данные. Продолжить?':'This replaces all data. Continue?','Точно удалить всё?':'Delete everything?','Все данные удалены':'All data deleted','Файл сохранён':'File saved'};
+const EN={'Заметка':'Note','Начало':'Start','Конец':'End','Цвет':'Color','Отключить эту заметку':'Disable this note','Уведомления не будут отправляться, пока заметка отключена':'No notifications are sent while the note is disabled','Удалить':'Delete','Отмена':'Cancel','Сохранить':'Save','Настройки':'Settings','Язык':'Language','Выберите язык приложения.':'Choose the app language.','Оформление':'Appearance','Выберите, как будет выглядеть приложение.':'Choose how the app looks.','Автоматически (как на устройстве)':'Automatic (device setting)','Тёмное':'Dark','Светлое':'Light','Первый день недели':'First day of the week','Выберите, с какого дня начинается ваша неделя.':'Choose which day your week starts on.','Выходные':'Days off','Отключите день, который вам не нужен — он исчезнет из календаря (заметки на нём сохранятся, не удалятся).':'Turn off a day you do not need. It disappears from the calendar (its notes are kept, not deleted).','Суббота':'Saturday','Воскресенье':'Sunday','Уведомления':'Notifications','Напоминания приходят, пока приложение открыто.':'Reminders arrive while the app is open.','Напоминания':'Reminders','Разрешить уведомления':'Allow notifications','Цвет акцента':'Accent color','Новые заметки':'New notes','Значения по умолчанию при создании заметки.':'Defaults when creating a note.','Длительность':'Duration','Напоминание о начале':'Start reminder','Новые недели':'New weeks','Переносить расписание':'Copy the schedule','Новая неделя копирует задачи предыдущей. Если выключить, новые недели будут пустыми.':'A new week copies the previous one. If off, new weeks start empty.','Резервная копия':'Backup','Данные хранятся только в этом браузере. Сохраните копию в файл, чтобы не потерять их.':'Data is stored only in this browser. Save a copy to a file so you do not lose it.','Сохранить в файл':'Save to file','Загрузить из файла':'Load from file','Опасная зона':'Danger zone','Удалит все заметки на всех неделях. Это нельзя отменить.':'Deletes every note on every week. This cannot be undone.','Удалить все данные':'Delete all data','Свободный день':'Free day','Нажмите «+», чтобы добавить задачу':'Tap + to add a task','Не удалось сохранить изменения':'Could not save changes','Не удалось загрузить неделю':'Could not load the week','Хранилище недоступно: задачи не сохранятся после закрытия':'Storage unavailable: tasks will not be saved','Новая заметка':'New note','Редактирование':'Editing','Браузер не поддерживает уведомления':'This browser does not support notifications','Уведомления запрещены в браузере':'Notifications are blocked in the browser','Напоминания приходят, пока приложение открыто':'Reminders arrive while the app is open','Изменить':'Edit','Копировать в…':'Copy to…','Переместить в…':'Move to…','Точно удалить?':'Delete for sure?','Точно?':'Sure?','Скопировано:':'Copied:','Перенесено:':'Moved:','Окончание':'Ends','Без напоминания':'No reminder','В момент':'At the time','За 5 мин':'5 min before','За 15 мин':'15 min before','За 30 мин':'30 min before','За 1 час':'1 hour before','например, Отправить отчёт':'e.g. Send the report','мин':'min','Разрешены':'Allowed','Запрещены в настройках браузера':'Blocked in browser settings','Ещё не разрешены':'Not allowed yet','Не поддерживается в этом браузере':'Not supported in this browser','Данные загружены':'Data loaded','Не удалось прочитать файл':'Could not read the file','Это заменит все данные. Продолжить?':'This replaces all data. Continue?','Точно удалить всё?':'Delete everything?','Все данные удалены':'All data deleted','Файл сохранён':'File saved','Хранилище: браузер (IndexedDB), данные сохраняются':'Storage: browser (IndexedDB), data is saved','Хранилище: браузер (localStorage), данные сохраняются':'Storage: browser (localStorage), data is saved','Хранилище недоступно: данные не сохраняются':'Storage unavailable: data is not saved'};
 const T=s=>CF.lang==='en'&&EN[s]||s;
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 function initLoc(){
@@ -260,7 +260,7 @@ function norm(t){
   return ch;
 }
 const Store={
-  ok:false,db:null,mem:{t:new Map(),m:new Set()},
+  ok:false,mode:'none',db:null,mem:{t:new Map(),m:new Set()},
   async init(){
     try{
       this.db=await new Promise((res,rej)=>{
@@ -268,8 +268,15 @@ const Store={
         o.onupgradeneeded=()=>{const d=o.result;d.createObjectStore('tasks',{keyPath:'id'}).createIndex('week','week');d.createObjectStore('meta',{keyPath:'week'})};
         o.onsuccess=()=>res(o.result);o.onerror=()=>rej(o.error);o.onblocked=()=>rej(new Error('blocked'));
       });
-      this.ok=true;
-    }catch(e){this.ok=false}
+      this.ok=true;this.mode='idb';
+    }catch(e){
+      this.ok=false;this.mode='none';
+      try{
+        localStorage.setItem('planner.t','1');localStorage.removeItem('planner.t');this.mode='ls';
+        const j=JSON.parse(localStorage.getItem('planner.data')||'null');
+        if(j){this.mem.t=new Map(j.tasks.map(t=>[t.id,t]));this.mem.m=new Set(j.weeks)}
+      }catch(e2){}
+    }
     return this.ok;
   },
   io(tx){
@@ -277,6 +284,7 @@ const Store={
     const ts=tx.objectStore('tasks'),ms=tx.objectStore('meta');
     return{weeks:()=>rq(ms.getAllKeys()),tasks:w=>rq(ts.index('week').getAll(w)),put:t=>ts.put(t),del:id=>ts.delete(id),mark:w=>ms.put({week:w})};
   },
+  saveMem(){try{localStorage.setItem('planner.data',JSON.stringify({tasks:[...this.mem.t.values()],weeks:[...this.mem.m]}))}catch(e){}},
   /* Новая неделя создаётся один раз как копия ближайшей предыдущей */
   async week(w){
     const tx=this.ok?this.db.transaction(['tasks','meta'],'readwrite'):null,done=tx?fin(tx):null,io=this.io(tx);
@@ -291,12 +299,12 @@ const Store={
     }
     const out=await io.tasks(w);
     out.forEach(t=>{if(norm(t))io.put(t)});
-    if(done)await done;
+    if(done)await done;else this.saveMem();
     return out.sort((a,b)=>a.o-b.o);
   },
   async write(f){
-    if(!this.ok)return f(this.io());
-    const tx=this.db.transaction('tasks','readwrite'),done=fin(tx);f(this.io(tx));await done;
+    if(!this.ok){f(this.io());this.saveMem();return}
+    const tx=this.db.transaction(['tasks','meta'],'readwrite'),done=fin(tx);f(this.io(tx));await done;
   },
   put(t){return this.write(io=>io.put(t))},
   del(id){return this.write(io=>io.del(id))},
@@ -306,7 +314,7 @@ const Store={
     return{tasks:await a,weeks:await b};
   },
   async replace(d){
-    if(!this.ok){this.mem.t=new Map(d.tasks.map(t=>[t.id,t]));this.mem.m=new Set(d.weeks);return}
+    if(!this.ok){this.mem.t=new Map(d.tasks.map(t=>[t.id,t]));this.mem.m=new Set(d.weeks);this.saveMem();return}
     const tx=this.db.transaction(['tasks','meta'],'readwrite'),done=fin(tx),ts=tx.objectStore('tasks'),ms=tx.objectStore('meta');
     ts.clear();ms.clear();d.tasks.forEach(t=>ts.put(t));d.weeks.forEach(w=>ms.put({week:w}));await done;
   }
@@ -607,6 +615,7 @@ function syncSettings(){
   $('#cStart').innerHTML=[0,1,2,3,4,5,6].map(k=>`<button class="chip${CF.start===k?' on':''}" data-k="${k}">${DSH[(k+1)%7]}</button>`).join('');
   tg('#hSat',!CF.hide.includes(5));tg('#hSun',!CF.hide.includes(6));tg('#cNotif',CF.notif);tg('#cCopy',CF.copy);
   $('#permSt').textContent=permText();
+  $('#stSt').textContent=T(Store.mode==='idb'?'Хранилище: браузер (IndexedDB), данные сохраняются':Store.mode==='ls'?'Хранилище: браузер (localStorage), данные сохраняются':'Хранилище недоступно: данные не сохраняются');
   sw2('#cAcc',ACC,CF.acc);sw2('#cDcol',COL,CF.dcol);
   $('#cDur').innerHTML=[30,45,60,90,120].map(n=>`<option value="${n}">${n} ${T('мин')}</option>`).join('');$('#cDur').value=CF.dur;
   fill($('#cRem'));$('#cRem').value=CF.drem;
@@ -699,12 +708,12 @@ setInterval(()=>{
 /* ---------- Запуск ---------- */
 (async()=>{
   applyCfg();
-  await Store.init();
+  await Store.init();syncSettings();
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   try{await loadFor(cur);await loadWeek(wk(today()))}catch(e){weeks.set(wk(cur),[])}
   pane=buildPane(cur);stage.append(pane);chrome(0);
   pane.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.22,.8,.2,1)'});
-  if(!Store.ok)toast(T('Хранилище недоступно: задачи не сохранятся после закрытия'));
+  if(Store.mode==='none')toast(T('Хранилище недоступно: задачи не сохранятся после закрытия'));
 })();
 </script>
 </body>
