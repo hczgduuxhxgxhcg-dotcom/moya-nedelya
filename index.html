@@ -2,697 +2,981 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f0d0c">
 <title>Моя неделя</title>
-<meta name="claude:search" content="Тёмный недельный планировщик с оранжевым акцентом. Вкладки дней Пн–Вс, цветные карточки задач со временем начала и окончания, выбор времени на круговом 24-часовом циферблате, напоминания, переключение недель и свайпы. Данные хранятся на устройстве.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14100d">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Неделя">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#14100d;--s1:#1d1814;--s2:#27201a;--bd:#33291f;--tx:#f4efe9;--mu:#92877b;--dim:#5e554b;--ac:#ff8a3d;--acd:color-mix(in srgb,var(--ac) 30%,var(--s1));--lb:#d9d0c6;--lb2:#b3a89b;--dgb:#2b1715;--dgb2:#4a1d1a;--fb:#5a4330;--ease:cubic-bezier(.22,.8,.2,1);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font:400 14px/1.4 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
-button,select,textarea{font:inherit;color:inherit}
-button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
-button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #8a6a4d;outline-offset:2px}
-[hidden]{display:none!important}
-svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-#app{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;position:relative}
-#wk{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.ib{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--mu);transition:transform .15s var(--ease),background .15s,color .15s}
-.ib:active{transform:scale(.88);background:var(--s1);color:var(--tx)}
-#ws{flex:1;text-align:center;font-size:14px;color:var(--mu);transition:color .2s}
-#ws.cur{color:var(--tx)}
-#tabs{display:flex;justify-content:space-between;padding:4px 12px 14px}
-.tab{position:relative;height:40px;min-width:42px;padding:0 12px;border-radius:20px;font-size:14px;color:var(--mu);transition:background .25s var(--ease),color .2s,transform .15s var(--ease)}
-.tab:active{transform:scale(.92)}
-.tab.on{background:var(--ac);color:#1a0f05;font-weight:600}
-.tab.td::after{content:"";position:absolute;bottom:-7px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--ac)}
-#stage{position:relative;flex:1;overflow:hidden}
-#track{position:absolute;inset:0;display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;user-select:none;-webkit-user-select:none}
-#track::-webkit-scrollbar{display:none}
-#track::before,#track::after{content:"";flex:0 0 10%}
-.dayc{position:relative;flex:0 0 80%;box-sizing:border-box;margin:0 6px 12px;display:flex;flex-direction:column;min-height:0;overflow:hidden;background:var(--s1);border:1px solid var(--bd);border-radius:24px;scroll-snap-align:center;scroll-snap-stop:always;opacity:.5;transition:opacity .25s}
-.dayc.act{opacity:1}
-.dh{padding:14px 16px 8px;display:flex;align-items:baseline;gap:10px}
-.dh h1{margin:0;font-size:18px;font-weight:600}
-.dh span{color:var(--mu);font-size:13px}
-.list{list-style:none;margin:0;padding:6px 12px 110px;overflow-y:auto;flex:1;min-height:0;overscroll-behavior-y:contain;display:flex;flex-direction:column;gap:10px}
-.task{flex:none;height:76px;display:flex;align-items:center;background:var(--c);border-radius:18px;transition:opacity .22s,transform .22s var(--ease)}
-.task.off{opacity:.42}
-.task.new{animation:in .35s var(--ease)}
-@keyframes in{from{opacity:0;transform:translateY(8px) scale(.98)}}
-.task.out{opacity:0;transform:translateX(-14px)}
-.tmain{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:12px 6px 12px 16px;text-align:left;color:#fff;border-radius:18px}
-.tn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:600}
-.tt{font-size:13px;opacity:.88;font-variant-numeric:tabular-nums}
-.kb{width:40px;height:40px;margin-right:12px;border-radius:20px;background:rgba(255,255,255,.2);color:#fff;display:grid;place-items:center;transition:transform .15s var(--ease),background .15s}
-.kb:active{transform:scale(.9);background:rgba(255,255,255,.32)}
-.empty{margin:auto 0;text-align:center;color:var(--mu);padding:40px 0}
-.empty b{display:block;color:var(--tx);font-weight:500;margin-bottom:4px;font-size:15px}
-.fab{position:absolute;z-index:5;right:20px;bottom:20px;width:56px;height:56px;border-radius:18px;background:var(--ac);color:#1a0f05;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.5);transition:transform .15s var(--ease)}
-.fab:active{transform:scale(.92)}
-.scr{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .28s}
-.scr.on{opacity:1;pointer-events:auto}
-#scrim{z-index:10}#tscrim{z-index:20}#pscr{z-index:30;background:transparent}
-#sheet{position:fixed;z-index:11;left:0;right:0;bottom:0;margin:0 auto;max-width:440px;box-sizing:border-box;max-height:88%;overflow-y:auto;background:var(--s1);border:1px solid var(--bd);border-bottom:0;border-radius:26px 26px 0 0;padding:10px 20px calc(16px + env(safe-area-inset-bottom,0px));transform:translateY(105%);visibility:hidden;transition:transform .32s var(--ease),opacity .25s,visibility 0s .32s}
-#sheet.on{transform:none;visibility:visible;transition-delay:0s}
-@media(min-width:600px){#sheet{bottom:auto;top:50%;border-bottom:1px solid var(--bd);border-radius:26px;opacity:0;transform:translateY(-46%) scale(.96)}#sheet.on{opacity:1;transform:translateY(-50%)}}
-.hd{width:40px;height:4px;border-radius:2px;background:var(--dim);margin:0 auto 14px}
-#sht{margin:0 0 12px;font-size:17px;font-weight:600}
-.fl{display:block;font-size:12px;color:var(--mu);margin:12px 0 6px}
-#ti{width:100%;box-sizing:border-box;height:68px;resize:none;border-radius:14px;background:var(--s2);border:1px solid transparent;color:var(--tx);padding:12px 14px;font-size:16px;outline:none;transition:border-color .2s}
-#ti:focus{border-color:var(--fb)}
-#ti::placeholder{color:var(--dim)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tb{width:100%;height:46px;border-radius:14px;background:var(--s2);font-size:17px;font-variant-numeric:tabular-nums;text-align:left;padding:0 14px;border:1px solid transparent;transition:transform .15s var(--ease),border-color .2s}
-.tb:active{transform:scale(.97)}
-.tb.bad{border-color:#e5584f;color:#ff8f87}
-.sl{width:100%;height:44px;margin-top:8px;border-radius:14px;background-color:var(--s2);border:0;padding:0 34px 0 12px;font-size:13px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2392877b' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px}
-.cols{display:flex;justify-content:space-between}
-.col{width:30px;height:30px;border-radius:15px;background:var(--c);position:relative;transition:transform .15s var(--ease),box-shadow .2s}
-.col:active{transform:scale(.88)}
-.col.on{box-shadow:0 0 0 2px var(--s1),0 0 0 4px var(--tx)}
-.col.on::after{content:"";position:absolute;left:10px;top:7px;width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.offr{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:18px 0 16px}
-.offr b{display:block;font-weight:500;font-size:14px}
-.offr small{color:var(--mu);font-size:12px}
-.sw{width:48px;height:28px;border-radius:14px;background:var(--s2);border:1px solid var(--bd);position:relative;flex:none;transition:background .2s}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:10px;background:var(--mu);transition:transform .2s var(--ease),background .2s}
-.sw[aria-checked=true]{background:var(--ac)}
-.sw[aria-checked=true]::after{transform:translateX(20px);background:#fff}
-.ft{display:flex;gap:10px}
-.btn{flex:1;height:46px;border-radius:23px;font-weight:600;font-size:14px;border:1px solid var(--bd);color:var(--ac);transition:transform .15s var(--ease),opacity .2s}
-.btn:active{transform:scale(.97)}
-.btn.pri{background:var(--ac);border-color:var(--ac);color:#1a0f05}
-.btn.pri:disabled{opacity:.35;pointer-events:none}
-.btn.dg{flex:none;padding:0 20px;background:var(--dgb);border-color:transparent;color:#ff7a70}.btn.dg.arm{background:var(--dgb2)}
-.shake{animation:shake .3s}
-@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-#tp{position:fixed;z-index:21;left:50%;top:50%;width:min(320px,calc(100% - 32px));box-sizing:border-box;background:var(--s1);border:1px solid var(--bd);border-radius:26px;padding:18px 16px 12px;transform:translate(-50%,-46%) scale(.96);opacity:0;visibility:hidden;transition:transform .28s var(--ease),opacity .22s,visibility 0s .28s}
-#tp.on{transform:translate(-50%,-50%);opacity:1;visibility:visible;transition-delay:0s}
-.tpb{display:flex;align-items:center;justify-content:center;gap:6px;font-size:36px}
-.seg{width:96px;height:64px;border-radius:14px;background:var(--s2);font-size:38px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--mu);transition:background .2s,color .2s,transform .15s var(--ease)}
-.seg.on{background:var(--acd);color:var(--tx)}
-.seg:active{transform:scale(.96)}
-#clock{--cs:232px;contain:layout paint;position:relative;width:var(--cs);height:var(--cs);max-width:100%;margin:16px auto 6px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
-@media(max-height:660px){#clock{--cs:184px;margin-top:10px}.seg{height:52px;font-size:30px}}
-.face{position:absolute;inset:0;border-radius:50%;background:var(--s2)}
-.hand{position:absolute;left:50%;top:50%;width:0;height:0;transition:transform .18s var(--ease);will-change:transform}
-.hand::after{content:"";position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--ac)}
-.ln{position:absolute;left:-1px;bottom:0;width:2px;height:calc(var(--cs)*.383);background:var(--ac);transform-origin:50% 100%;transition:transform .18s var(--ease);will-change:transform}
-.kn{position:absolute;left:calc(var(--cs)*-.079);top:calc(var(--cs)*-.079);width:calc(var(--cs)*.158);height:calc(var(--cs)*.158);border-radius:50%;background:var(--ac);transition:transform .18s var(--ease);will-change:transform}
-.hand.drag,.hand.drag *{transition:none}
-.lbls{position:absolute;inset:0;transition:opacity .2s;pointer-events:none;will-change:opacity}
-.lbls.off{opacity:0}
-.lbl{position:absolute;transform:translate(-50%,-50%);font-size:15px;color:var(--lb);transition:color .12s}
-.lbl.in{font-size:13px;color:var(--lb2)}
-.lbl.sel{color:#1a0f05}
-.tpf{display:flex;justify-content:flex-end;gap:6px}
-.tx{height:44px;padding:0 16px;border-radius:22px;color:var(--ac);font-weight:600;transition:background .15s}
-.tx:active{background:var(--s2)}
-#pop{position:fixed;z-index:31;width:232px;background:var(--s2);border:1px solid var(--bd);border-radius:16px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.6);opacity:0;pointer-events:none;transform:scale(.94);transform-origin:top right;transition:opacity .15s,transform .18s var(--ease)}
-#pop.on{opacity:1;pointer-events:auto;transform:none}
-.pi{display:flex;align-items:center;gap:14px;width:100%;min-height:46px;padding:6px 12px;border-radius:10px;text-align:left;font-size:14px;transition:background .15s}
-.pi:active{background:var(--s1)}
-.pi i{display:grid;place-items:center;color:var(--mu);font-style:normal}
-.pi em{margin-left:auto;color:var(--dim);display:grid;font-style:normal}
-.pi.dg,.pi.dg i{color:#ff7a70}
-.pi.hd2{color:var(--mu)}
-.pi:disabled{opacity:.3;pointer-events:none}
-#toast{position:fixed;z-index:60;left:50%;bottom:90px;transform:translate(-50%,10px);background:var(--s2);border:1px solid var(--bd);padding:10px 14px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease);max-width:90%;text-align:center}
-#toast.on{opacity:1;transform:translate(-50%,0)}
-@supports not (color:color-mix(in srgb,red,blue)){:root{--acd:#4a2a10}}
-:root[data-theme=light]{--bg:#faf6f1;--s1:#fff;--s2:#f1eae2;--bd:#e4d9cd;--tx:#2a211a;--mu:#76695d;--dim:#b8ac9f;--lb:#4a3f35;--lb2:#7d7166;--dgb:#fbe4e1;--dgb2:#f6c9c3;--fb:#d9c3ad;color-scheme:light}
-.sp{width:44px;flex:none}
-#set{position:fixed;inset:0;z-index:50;max-width:520px;margin:0 auto;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);background:var(--bg);display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .3s var(--ease),visibility 0s .3s}
-#set.on{transform:none;visibility:visible;transition-delay:0s}
-.sbar{display:flex;align-items:center;gap:6px;padding:6px 10px}
+@property --acc{syntax:'<color>';inherits:true;initial-value:#ff8a3d}
+@property --c{syntax:'<color>';inherits:false;initial-value:#2f80ff}
+html{transition:--acc .5s ease}
+:root{--bg:#0f0d0c;--surface:#1c1917;--hi:#2a2623;--tx:#f4efe9;--mu:#9a8f84;--on:#1a0f05;--acc:#ff8a3d;--danger:#e5584f;--line:#ffffff22;--shade:rgba(14,10,8,.16)}
+:root.light{--bg:#faf6f1;--surface:#ffffff;--hi:#f1eae2;--tx:#2a211a;--mu:#76695d;--line:#00000018;--shade:rgba(255,255,255,.14)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+.app{height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.top{display:flex;align-items:center;padding:8px 8px 0}
+.top h1{flex:1;margin:0;font-size:20px;font-weight:500;padding-left:6px}
+.ib{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:none;border:0;cursor:pointer;color:var(--tx)}
+.ib.mu{color:var(--mu)}
+.nav{display:flex;align-items:center;padding:0 8px}
+.nav span{flex:1;text-align:center;font-size:16px;font-weight:500}
+.strip{margin:8px 16px 0;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.row{position:relative;display:grid;overflow:hidden;border-radius:22px}
+.pill{position:absolute;left:0;top:0;height:68px;border-radius:22px;background:var(--acc);will-change:transform;pointer-events:none}
+.labels{position:relative;z-index:1;display:grid;grid-column:1/-1}
+.dc{height:68px;border:0;background:none;color:var(--mu);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:0}
+.dc small{font-size:12px}
+.dc b{font-size:17px;font-weight:600;color:var(--tx)}
+.dc i{width:4px;height:4px;border-radius:2px;background:currentColor;margin-top:2px;visibility:hidden}
+.dc.today i{visibility:visible}
+.dc.on{color:var(--on)}
+.dc.on b{color:var(--on)}
+.pager{flex:1;min-height:0;position:relative;max-width:100%;contain:paint;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.pager::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;width:100%;max-width:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;background:var(--bg);padding:0 16px 110px;display:flex;flex-direction:column}
+.heading{padding:20px 4px 12px;font-size:20px;color:var(--mu)}
+.heading b{color:var(--tx);font-weight:600}
+.empty{flex:1;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:linear-gradient(135deg,var(--hi),var(--surface));border:1px solid var(--line);border-radius:28px;padding:24px}
+.empty h2{margin:14px 0 0;font-size:20px;font-weight:600}
+.empty p{margin:0;font-size:15px;color:var(--mu)}
+.task{position:relative;flex:none;margin-bottom:12px;padding:13px 12px 13px 16px;border-radius:20px;color:var(--tx);--c:#2f80ff;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 30%,transparent),color-mix(in srgb,var(--c) 12%,transparent));border:1px solid color-mix(in srgb,var(--c) 60%,transparent);box-shadow:0 0 18px -6px color-mix(in srgb,var(--c) 75%,transparent);transition:--c .45s ease,opacity .25s,transform .3s cubic-bezier(.22,.8,.2,1)}
+.task.enter{animation:cardIn .4s cubic-bezier(.22,.8,.2,1)}
+.task.out{opacity:0;transform:translateX(-18px)}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.trow{display:flex;align-items:center;gap:8px}
+.ttitle{flex:1;min-width:0;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dur{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--mu);white-space:nowrap}
+.dur svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.brow{display:flex;align-items:center;gap:12px;margin-top:10px}
+.tm{font-size:13px;color:var(--mu);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{flex:1;height:6px;border-radius:3px;background:color-mix(in srgb,var(--c) 14%,transparent);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--c);box-shadow:0 0 10px var(--c);transition:width .7s cubic-bezier(.22,.8,.2,1)}
+.task .kb{position:static;transform:none;flex:none;width:36px;height:36px;background:color-mix(in srgb,var(--c) 24%,transparent)}
+.tbody{position:absolute;inset:0;width:100%;padding:12px 56px 12px 16px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;background:none;border:0;color:#fff;border-radius:18px;cursor:pointer}
+.tbody b{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tbody span{font-size:13px;opacity:.85}
+.kb{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:20px;border:0;background:rgba(255,255,255,.2);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .15s}
+.kb:active{filter:brightness(1.25)}
+.fab{position:absolute;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:18px;border:0;background:var(--acc);color:var(--on);display:grid;place-items:center;box-shadow:0 6px 18px #0008;cursor:pointer;filter:saturate(.8) brightness(.93);z-index:5}
+.menu{position:fixed;right:12px;top:64px;width:240px;background:var(--hi);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 12px 32px #0008;z-index:30;display:none}
+.menu.on{display:block}
+.menu button{display:block;width:100%;text-align:left;padding:12px 14px;border:0;background:none;border-radius:10px;font-size:15px;cursor:pointer}
+.amenu{position:fixed;z-index:40;width:240px;max-width:calc(100vw - 16px);background:var(--hi);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 12px 32px #0008;max-height:70vh;overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none;transform:scale(.94);transform-origin:top right;transition:opacity .18s,transform .2s cubic-bezier(.22,.8,.2,1),visibility .2s}
+.amenu.on{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.amenu button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:8px 12px;border:0;background:none;border-radius:10px;font-size:15px;text-align:left;color:var(--tx);cursor:pointer}
+.amenu button:active{background:var(--surface)}
+.amenu button.dg{color:#ff7a70}
+.amenu button.hd{color:var(--mu)}
+.amenu svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.amenu .chev{margin-left:auto;color:var(--mu);display:grid}
+.scrim{position:fixed;inset:0;background:#0009;opacity:0;pointer-events:none;transition:opacity .25s;z-index:10}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;width:100%;max-width:480px;max-height:92%;overflow-y:auto;transform:translate(-50%,105%);visibility:hidden;background:var(--surface);border-radius:26px 26px 0 0;padding:12px 20px calc(20px + env(safe-area-inset-bottom));transition:transform .3s cubic-bezier(.22,.8,.2,1),visibility .3s;z-index:11}
+.sheet.on{transform:translate(-50%,0);visibility:visible}
+.grip{width:40px;height:4px;border-radius:2px;background:var(--mu);margin:0 auto 14px}
+.sheet h2{margin:0 0 12px;font-size:17px;font-weight:600}
+.in{width:100%;height:50px;border:0;border-radius:14px;background:var(--hi);padding:0 14px;font-size:16px;outline:none;margin-bottom:10px;color:var(--tx)}
+.row2{display:flex;gap:12px;margin-bottom:8px}
+.row2 label,.lbl{flex:1;display:block;background:var(--hi);border-radius:14px;padding:8px 14px;font-size:12px;color:var(--mu)}
+.row2 input{display:block;width:100%;background:none;border:0;font-size:17px;color:var(--tx);margin-top:2px;outline:none;color-scheme:inherit}
+.lbl{margin-bottom:8px}
+.lbl select{display:block;width:100%;background:none;border:0;font-size:16px;color:var(--tx);margin-top:2px;outline:none}
+.err{font-size:12px;color:var(--danger);min-height:16px;margin-bottom:8px}
+.swatches{display:flex;justify-content:space-between;margin:10px 0 14px}
+.sw{width:30px;height:30px;border-radius:15px;border:0;cursor:pointer}
+.sw.on{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--tx)}
+.actions{display:flex;gap:10px;margin-bottom:10px}
+.btn{flex:1;height:46px;border-radius:23px;border:1px solid var(--line);background:none;color:var(--acc);font-weight:600;font-size:14px;cursor:pointer;padding:0 14px}
+.btn.dg{flex:none;padding:0 20px;background:#2b1715;border-color:transparent;color:#ff7a70}
+:root.light .btn.dg{background:#fbe4e1}
+.btn.dg.arm{background:var(--danger);color:#fff}
+.btn.wide{flex:1 1 100%}
+.btn:disabled{opacity:.4;cursor:default}
+.save{width:100%;height:50px;border:0;border-radius:16px;background:var(--acc);color:var(--on);font-weight:600;font-size:16px;cursor:pointer}
+.save:disabled{background:var(--hi);color:var(--mu);cursor:default}
+.settings{position:fixed;inset:0;z-index:20;max-width:480px;margin:0 auto;background:var(--bg);transform:translateX(100%);visibility:hidden;transition:transform .3s cubic-bezier(.22,.8,.2,1),visibility .3s;display:flex;flex-direction:column;overflow-y:auto}
+.settings.on{transform:none;visibility:visible}
+.sbar{display:flex;align-items:center;gap:6px;padding:8px 8px 4px}
 .sbar h2{margin:0;font-size:19px;font-weight:600}
-.sbody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 16px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
-.card{flex:none;background:var(--s1);border:1px solid var(--bd);border-radius:20px;padding:16px}
-.card h3{margin:0 0 4px;font-size:15px;font-weight:600}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 16px 12px}
+.card h3{margin:0 0 6px;font-size:15px;font-weight:600}
 .card p{margin:0 0 10px;color:var(--mu);font-size:12.5px}
-.card .sl{margin-top:0}
-.card .cols{justify-content:flex-start;gap:14px;flex-wrap:wrap}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{height:40px;min-width:48px;padding:0 14px;border-radius:14px;border:1px solid var(--bd);color:var(--tx);transition:background .2s,border-color .2s,transform .15s var(--ease)}
-.chip.on{background:var(--acd);border-color:var(--ac)}
-.chip:active{transform:scale(.94)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px}
-.row small{display:block;color:var(--mu);font-size:12px}
-.btn.wide{flex:none;width:100%}
-#permSt{margin:8px 0 0}
+.card select{width:100%;height:44px;border:0;border-radius:14px;background:var(--hi);padding:0 12px;font-size:15px;margin-top:6px;color:var(--tx)}
+.lab{display:block;font-size:13px;color:var(--mu);margin-top:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{min-width:46px;height:42px;padding:0 10px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--tx);font-size:14px;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+.ftr{display:flex;gap:10px;flex-wrap:wrap}
+.ftr .btn{flex:1 1 40%}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px}
+.srow small{display:block;color:var(--mu);font-size:12px}
+.tg{width:48px;height:28px;border-radius:14px;background:var(--hi);border:1px solid var(--line);position:relative;flex:none;cursor:pointer}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:10px;background:var(--mu);transition:transform .2s}
+.tg[aria-checked=true]{background:var(--acc)}
+.tg[aria-checked=true]::after{transform:translateX(20px);background:#fff}
+.status{font-size:12.5px;color:var(--mu);margin-top:10px}
+.tbtn{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:var(--hi);border:0;border-radius:14px;padding:8px 14px;font-size:12px;color:var(--mu);cursor:pointer;text-align:left}
+.tbtn b{font-size:17px;color:var(--tx);font-weight:500;font-variant-numeric:tabular-nums}
+.tp-ov{position:fixed;inset:0;background:#0009;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.tp-ov.on{opacity:1;pointer-events:auto}
+.tp{position:fixed;left:50%;top:50%;width:min(330px,calc(100% - 32px));background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:18px 16px 10px;z-index:21;opacity:0;visibility:hidden;transform:translate(-50%,-46%) scale(.96);transition:transform .3s cubic-bezier(.22,.8,.2,1),opacity .25s,visibility .3s}
+.tp.on{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
+.tp-disp{display:flex;align-items:center;justify-content:center;gap:8px;font-size:40px;font-weight:500}
+.tp-seg{width:104px;height:70px;border-radius:18px;border:0;background:var(--hi);color:var(--mu);font-size:40px;font-variant-numeric:tabular-nums;cursor:pointer;transition:background .3s,color .3s}
+.tp-seg.on{background:color-mix(in srgb,var(--acc) 35%,var(--hi));color:var(--tx)}
+.tp-face{display:block;width:240px;height:240px;margin:14px auto 8px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.tp-face .fbg{fill:var(--hi)}
+.tp-face .hand{stroke:var(--acc);stroke-width:2.5;stroke-linecap:round}
+.tp-face .sel-c{fill:var(--acc)}
+.tp-face .ctr{fill:var(--acc)}
+.tp-face .lab{fill:var(--tx);font-size:15px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.tp-face .lab.in{fill:var(--mu);font-size:13px}
+.tp-face .lab.sel{fill:#fff;font-weight:600}
+.tp-face .glab.fade{animation:tpFade .2s ease}
+@keyframes tpFade{from{opacity:0}to{opacity:1}}
+.tp-act{display:flex;justify-content:flex-end;gap:6px;margin-top:4px}
+.tp-btn{height:44px;padding:0 16px;border-radius:22px;border:0;background:none;color:var(--acc);font-weight:600;font-size:15px;cursor:pointer;transition:background .2s,color .3s}
+.tp-btn:active{background:var(--hi)}
+#toast{position:fixed;z-index:60;left:50%;bottom:90px;transform:translate(-50%,10px);background:var(--hi);border:1px solid var(--line);padding:10px 14px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:90%;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
-<div id="app">
-  <header id="wk"><span class="sp"></span><button class="ib" id="pw" aria-label="Предыдущая неделя"></button><div id="ws"></div><button class="ib" id="nw" aria-label="Следующая неделя"></button><button class="ib" id="gear" aria-label="Настройки"></button></header>
-  <nav id="tabs"></nav>
-  <main id="stage"><div id="track"></div></main>
-  <button class="fab" id="add" aria-label="Добавить задачу"></button>
+<div class="app">
+  <div class="top">
+    <button class="ib" id="close" aria-label="Закрыть"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h1 data-t="title"></h1>
+    <button class="ib mu" id="gear" aria-label="Настройки"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+    <button class="ib mu" id="more" aria-label="Ещё"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg></button>
+  </div>
+  <div class="nav">
+    <button class="ib mu" id="prev" aria-label="Предыдущая неделя"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <span id="range"></span>
+    <button class="ib mu" id="next" aria-label="Следующая неделя"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="strip"><div class="row" id="row"><div class="pill"></div><div class="pill"></div><div class="pill"></div><div class="labels" id="labels"></div></div></div>
+  <div class="pager" id="pager"></div>
+  <button class="fab" id="add" aria-label="Добавить задачу"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 </div>
-<div class="scr" id="pscr"></div><div id="pop" role="menu"></div>
-<div class="scr" id="scrim"></div>
-<section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sht">
-  <div class="hd"></div><h2 id="sht"></h2>
-  <span class="fl" style="margin-top:0">Заметка</span>
-  <textarea id="ti" maxlength="120" placeholder="например, Отправить отчёт"></textarea>
-  <div class="two">
-    <div><span class="fl">Начало</span><button class="tb" id="bs"></button><select class="sl" id="rs" aria-label="Напоминание о начале"></select></div>
-    <div><span class="fl">Конец</span><button class="tb" id="be"></button><select class="sl" id="re" aria-label="Напоминание об окончании"></select></div>
+
+<div class="menu" id="menu" role="menu">
+  <button id="mSet" data-t="settings"></button>
+  <button id="mExp" data-t="saveFile"></button>
+  <button id="mImp" data-t="loadFile"></button>
+</div>
+
+<div class="amenu" id="amenu" role="menu"></div>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="grip"></div>
+  <h2 id="sheetT"></h2>
+  <input class="in" id="title" maxlength="120" autocomplete="off">
+  <div class="row2">
+    <button type="button" class="tbtn" id="startBtn"><span data-t="start"></span><b id="startTxt">12:00</b></button>
+    <button type="button" class="tbtn" id="endBtn"><span data-t="end"></span><b id="endTxt">13:00</b></button>
   </div>
-  <span class="fl">Цвет</span><div class="cols" id="cols"></div>
-  <div class="offr"><div><b>Отключить эту заметку</b><small>Уведомления не будут отправляться, пока заметка отключена</small></div><button class="sw" id="off" role="switch" aria-checked="false" aria-label="Отключить заметку"></button></div>
-  <div class="ft"><button class="btn dg" id="dl" hidden>Удалить</button><button class="btn" id="cn">Отмена</button><button class="btn pri" id="save">Сохранить</button></div>
-</section>
-<div class="scr" id="tscrim"></div>
-<section id="tp" role="dialog" aria-modal="true" aria-label="Выбор времени">
-  <div class="tpb"><button class="seg" id="th"></button><span>:</span><button class="seg" id="tmn"></button></div>
-  <div id="clock"><div class="face"></div><div class="hand" id="hand"><i class="ln"></i><i class="kn"></i></div><div class="lbls" id="gh"></div><div class="lbls off" id="gm"></div></div>
-  <div class="tpf"><button class="tx" id="tc">Отмена</button><button class="tx" id="tok">OK</button></div>
-</section>
-<section id="set" role="dialog" aria-modal="true" aria-labelledby="setT">
-  <div class="sbar"><button class="ib" id="sback" aria-label="Назад"></button><h2 id="setT">Настройки</h2></div>
-  <div class="sbody">
-    <div class="card"><h3>Язык</h3><p>Выберите язык приложения.</p><select class="sl" id="cLang"><option value="ru">Русский</option><option value="en">English</option></select></div>
-    <div class="card"><h3>Оформление</h3><p>Выберите, как будет выглядеть приложение.</p><select class="sl" id="cTheme"><option value="auto">Автоматически (как на устройстве)</option><option value="dark">Тёмное</option><option value="light">Светлое</option></select></div>
-    <div class="card"><h3>Первый день недели</h3><p>Выберите, с какого дня начинается ваша неделя.</p><div class="chips" id="cStart"></div></div>
-    <div class="card"><h3>Выходные</h3><p>Отключите день, который вам не нужен — он исчезнет из календаря (заметки на нём сохранятся, не удалятся).</p>
-      <div class="row"><span>Суббота</span><button class="sw" id="hSat" role="switch" aria-checked="true"></button></div>
-      <div class="row"><span>Воскресенье</span><button class="sw" id="hSun" role="switch" aria-checked="true"></button></div></div>
-    <div class="card"><h3>Уведомления</h3><p>Напоминания приходят, пока приложение открыто.</p>
-      <div class="row"><span>Напоминания</span><button class="sw" id="cNotif" role="switch" aria-checked="true"></button></div>
-      <button class="btn wide" id="bPerm">Разрешить уведомления</button><p id="permSt"></p></div>
-    <div class="card"><h3>Цвет акцента</h3><div class="cols" id="cAcc"></div></div>
-    <div class="card"><h3>Новые заметки</h3><p>Значения по умолчанию при создании заметки.</p>
-      <span class="fl" style="margin-top:0">Длительность</span><select class="sl" id="cDur"></select>
-      <span class="fl">Напоминание о начале</span><select class="sl" id="cRem"></select>
-      <span class="fl">Цвет</span><div class="cols" id="cDcol"></div></div>
-    <div class="card"><h3>Новые недели</h3><div class="row"><div>Переносить расписание<small>Новая неделя копирует задачи предыдущей. Если выключить, новые недели будут пустыми.</small></div><button class="sw" id="cCopy" role="switch" aria-checked="true"></button></div></div>
-    <div class="card"><h3>Резервная копия</h3><p>Данные хранятся только в этом браузере. Сохраните копию в файл, чтобы не потерять их.</p>
-      <div class="ft"><button class="btn" id="bExp">Сохранить в файл</button><button class="btn" id="bImp">Загрузить из файла</button></div><input type="file" id="fImp" accept=".json,application/json" hidden><p id="stSt" style="margin:10px 0 0"></p></div>
-    <div class="card"><h3>Опасная зона</h3><p>Удалит все заметки на всех неделях. Это нельзя отменить.</p><button class="btn dg wide" id="bWipe">Удалить все данные</button></div>
+  <input type="hidden" id="start">
+  <input type="hidden" id="end">
+  <label class="lbl"><span data-t="day"></span><select id="day"></select></label>
+  <label class="lbl"><span data-t="reminder"></span><select id="rem"></select></label>
+  <div class="err" id="err"></div>
+  <div class="swatches" id="colors"></div>
+  <div class="actions">
+    <button class="btn" id="copy" hidden data-t="copy"></button>
+    <button class="btn dg" id="del" hidden data-t="del"></button>
   </div>
-</section>
+  <button class="save" id="save" disabled data-t="save"></button>
+</div>
+
+<div class="settings" id="settings" role="dialog" aria-modal="true">
+  <div class="sbar"><button class="ib" id="sback" aria-label="Назад"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2 data-t="settings"></h2></div>
+
+  <div class="card"><h3 data-t="language"></h3><p data-t="langDesc"></p>
+    <select id="cLang"><option value="ru">Русский</option><option value="en">English</option></select></div>
+
+  <div class="card"><h3 data-t="appearance"></h3><p data-t="appearanceDesc"></p>
+    <select id="cTheme"></select></div>
+
+  <div class="card"><h3 data-t="firstDay"></h3><p data-t="firstDayDesc"></p>
+    <div class="chips" id="cStart"></div></div>
+
+  <div class="card"><h3 data-t="weekends"></h3><p data-t="weekendsDesc"></p>
+    <div class="srow"><span data-t="sat"></span><button class="tg" id="cSat" role="switch" aria-checked="true"></button></div>
+    <div class="srow" style="margin-top:6px"><span data-t="sun"></span><button class="tg" id="cSun" role="switch" aria-checked="true"></button></div></div>
+
+  <div class="card"><h3 data-t="notifications"></h3><p data-t="notifDesc"></p>
+    <div class="srow"><span data-t="reminders"></span><button class="tg" id="cNotif" role="switch" aria-checked="true"></button></div>
+    <div class="ftr" style="margin-top:10px"><button class="btn wide" id="bPerm" data-t="allowNotif"></button></div>
+    <div class="status" id="permSt"></div></div>
+
+  <div class="card"><h3 data-t="accent"></h3><div class="chips" id="cAcc"></div></div>
+
+  <div class="card"><h3 data-t="newNotes"></h3><p data-t="newNotesDesc"></p>
+    <span class="lab" data-t="duration"></span><select id="cDur"></select>
+    <span class="lab" data-t="startRem"></span><select id="cDRem"></select>
+    <span class="lab" data-t="color"></span><div class="chips" id="cDcol"></div></div>
+
+  <div class="card"><h3 data-t="newWeeks"></h3>
+    <div class="srow"><div><span data-t="carry"></span><small data-t="carryDesc"></small></div><button class="tg" id="cCopy" role="switch" aria-checked="true"></button></div></div>
+
+  <div class="card"><h3 data-t="backup"></h3><p data-t="backupDesc"></p>
+    <div class="ftr"><button class="btn" id="bExp" data-t="saveFile"></button><button class="btn" id="bImp" data-t="loadFile"></button></div>
+    <input type="file" id="fImp" accept=".json,application/json" hidden>
+    <div class="status" id="stSt"></div></div>
+
+  <div class="card"><h3 data-t="danger"></h3><p data-t="dangerDesc"></p>
+    <p data-t="wipeHint"></p>
+    <input class="in" id="wipeIn" autocomplete="off">
+    <div class="ftr"><button class="btn dg wide" id="bWipe" data-t="wipe" disabled></button></div></div>
+</div>
+<div class="tp-ov" id="tpOv"></div>
+<div class="tp" id="tp" role="dialog" aria-modal="true" aria-label="Выбор времени">
+  <div class="tp-disp"><button type="button" class="tp-seg on" id="tpH">12</button><span>:</span><button type="button" class="tp-seg" id="tpM">00</button></div>
+  <svg class="tp-face" id="tpSvg" viewBox="0 0 240 240"></svg>
+  <div class="tp-act"><button type="button" class="tp-btn" id="tpCancel" data-t="pCancel"></button><button type="button" class="tp-btn" id="tpOk" data-t="pOk"></button></div>
+</div>
 <div id="toast" role="status"></div>
+
 <script>
 'use strict';
-/* ---------- Утилиты ---------- */
-const $=(s,r=document)=>r.querySelector(s);
-let DAYS=[],DSH=[],LOC='ru-RU';
-const COL=['#ff2d3b','#f26a00','#12a150','#00a3a0','#2f80ff','#8b5cf6','#e83ae8','#ff2d7a'];
-const RM=[['none','Без напоминания'],['0','В момент'],['5','За 5 мин'],['15','За 15 мин'],['30','За 30 мин'],['60','За 1 час']];
-const pad=n=>String(n).padStart(2,'0');
-const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-const parse=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
-const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
-const monday=d=>addDays(d,-((d.getDay()+6)%7));
-const wk=d=>key(monday(d));
-const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-const tm=s=>{const [a,b]=s.split(':').map(Number);return a*60+b};
-const fm=m=>`${pad(Math.floor(m/60))}:${pad(m%60)}`;
-const idx=d=>(d.getDay()+6)%7;
-/* ---------- Настройки (хранятся в localStorage) ---------- */
-const CF0={lang:'ru',theme:'auto',start:0,hide:[],notif:true,acc:0,dur:60,dcol:1,drem:'none',copy:true};
-let CF={...CF0};
-try{Object.assign(CF,JSON.parse(localStorage.getItem('planner.cfg')||'{}'))}catch(e){}
-const ACC=['#ff8a3d','#4da3ff','#3fc47a','#a98bff','#ff6f9c'];
-const fixCF=()=>{
-  CF.hide=Array.isArray(CF.hide)?CF.hide.filter(x=>x===5||x===6):[];
-  if(!(CF.start>=0&&CF.start<=6))CF.start=0;if(!(CF.acc>=0&&CF.acc<ACC.length))CF.acc=0;if(!(CF.dcol>=0&&CF.dcol<8))CF.dcol=1;
-  if(!['ru','en'].includes(CF.lang))CF.lang='ru';if(!['auto','dark','light'].includes(CF.theme))CF.theme='auto';
-  if(![30,45,60,90,120].includes(CF.dur))CF.dur=60;
+const $=s=>document.querySelector(s);
+const I18N={
+ru:{title:'Моя неделя',settings:'Настройки',saveFile:'Сохранить в файл',loadFile:'Загрузить из файла',
+ free:'Свободный день',tapAdd:'Нажмите «+», чтобы добавить задачу',newNote:'Новая заметка',edit:'Редактирование',
+ ph:'например, Отправить отчёт',start:'Начало',end:'Конец',day:'День',reminder:'Напоминание',copy:'Копировать',del:'Удалить',save:'Сохранить',
+ sure:'Точно?',delSure:'Точно удалить?',copied:'Задача скопирована',endErr:'Конец не может быть раньше начала',
+ r0:'Без напоминания',r1:'В момент',r5:'За 5 мин',r15:'За 15 мин',r30:'За 30 мин',r60:'За 1 час',
+ language:'Язык',langDesc:'Выберите язык приложения.',appearance:'Оформление',appearanceDesc:'Выберите, как будет выглядеть приложение.',
+ themeAuto:'Автоматически (как на устройстве)',themeDark:'Тёмное',themeLight:'Светлое',
+ firstDay:'Первый день недели',firstDayDesc:'Выберите, с какого дня начинается ваша неделя.',
+ weekends:'Выходные',weekendsDesc:'Отключите день, который вам не нужен — он исчезнет из календаря (заметки на нём сохранятся, не удалятся).',
+ sat:'Суббота',sun:'Воскресенье',notifications:'Уведомления',notifDesc:'Напоминания приходят, пока приложение открыто.',
+ reminders:'Напоминания',allowNotif:'Разрешить уведомления',accent:'Цвет акцента',
+ newNotes:'Новые заметки',newNotesDesc:'Значения по умолчанию при создании заметки.',duration:'Длительность',startRem:'Напоминание о начале',color:'Цвет',
+ newWeeks:'Новые недели',carry:'Переносить расписание',carryDesc:'Новая неделя копирует задачи предыдущей. Если выключить, новые недели будут пустыми.',
+ backup:'Резервная копия',backupDesc:'Данные хранятся только в этом браузере. Сохраните копию в файл, чтобы не потерять их.',
+ loadSure:'Заменит все данные. Нажмите ещё раз',danger:'Опасная зона',dangerDesc:'Удалит все заметки на всех неделях. Это нельзя отменить.',
+ wipe:'Удалить все данные',wipeSure:'Точно удалить всё?',wiped:'Все данные удалены',
+ permOk:'Разрешены',permNo:'Запрещены в настройках браузера',permDef:'Ещё не разрешены',permNone:'Не поддерживается в этом браузере',
+ storeOk:'Хранилище: память браузера, данные сохраняются',storeBad:'Хранилище недоступно: данные не сохраняются',
+ saved:'Файл сохранён',loaded:'Данные загружены',readErr:'Не удалось прочитать файл',saveErr:'Не удалось сохранить изменения',
+ noNotif:'Браузер не поддерживает уведомления',minutes:'мин',startsAt:'Начало в',endsAt:'Окончание в'},
+en:{title:'My week',settings:'Settings',saveFile:'Save to file',loadFile:'Load from file',
+ free:'Free day',tapAdd:'Tap «+» to add a task',newNote:'New note',edit:'Edit',
+ ph:'e.g. Send the report',start:'Start',end:'End',day:'Day',reminder:'Reminder',copy:'Copy',del:'Delete',save:'Save',
+ sure:'Sure?',delSure:'Delete for sure?',copied:'Task copied',endErr:'End cannot be before start',
+ r0:'No reminder',r1:'At start',r5:'5 min before',r15:'15 min before',r30:'30 min before',r60:'1 hour before',
+ language:'Language',langDesc:'Choose the app language.',appearance:'Appearance',appearanceDesc:'Choose how the app looks.',
+ themeAuto:'Automatic (device setting)',themeDark:'Dark',themeLight:'Light',
+ firstDay:'First day of the week',firstDayDesc:'Choose which day your week starts on.',
+ weekends:'Days off',weekendsDesc:'Turn off a day you do not need. It disappears from the calendar (its notes are kept, not deleted).',
+ sat:'Saturday',sun:'Sunday',notifications:'Notifications',notifDesc:'Reminders arrive while the app is open.',
+ reminders:'Reminders',allowNotif:'Allow notifications',accent:'Accent color',
+ newNotes:'New notes',newNotesDesc:'Defaults for new notes.',duration:'Duration',startRem:'Start reminder',color:'Color',
+ newWeeks:'New weeks',carry:'Copy the schedule',carryDesc:'A new week copies the previous one. If off, new weeks start empty.',
+ backup:'Backup',backupDesc:'Data is stored only in this browser. Save a copy to a file so you do not lose it.',
+ loadSure:'This replaces all data. Tap again',danger:'Danger zone',dangerDesc:'Deletes every note in every week. This cannot be undone.',
+ wipe:'Delete all data',wipeSure:'Delete everything?',wiped:'All data deleted',
+ permOk:'Allowed',permNo:'Blocked in browser settings',permDef:'Not allowed yet',permNone:'Not supported in this browser',
+ storeOk:'Storage: browser memory, data is kept',storeBad:'Storage unavailable: data is not kept',
+ saved:'File saved',loaded:'Data loaded',readErr:'Could not read the file',saveErr:'Could not save changes',
+ noNotif:'This browser does not support notifications',minutes:'min',startsAt:'Starts at',endsAt:'Ends at'}
 };
-fixCF();
-const saveCF=()=>{try{localStorage.setItem('planner.cfg',JSON.stringify(CF))}catch(e){}};
-/* Неделя на экране начинается с выбранного дня; в базе недели всегда ключуются по понедельнику */
-const vstart=d=>addDays(d,-((idx(d)-CF.start+7)%7));
-const vi=d=>(idx(d)-CF.start+7)%7;
-const hid=d=>CF.hide.includes(idx(d));
-const vis=(d,dir)=>{for(let i=0;i<7&&hid(d);i++)d=addDays(d,dir||1);return d};
-const dow2d=i=>addDays(vstart(cur),(i-CF.start+7)%7);
-const EN={'Заметка':'Note','Начало':'Start','Конец':'End','Цвет':'Color','Отключить эту заметку':'Disable this note','Уведомления не будут отправляться, пока заметка отключена':'No notifications are sent while the note is disabled','Удалить':'Delete','Отмена':'Cancel','Сохранить':'Save','Настройки':'Settings','Язык':'Language','Выберите язык приложения.':'Choose the app language.','Оформление':'Appearance','Выберите, как будет выглядеть приложение.':'Choose how the app looks.','Автоматически (как на устройстве)':'Automatic (device setting)','Тёмное':'Dark','Светлое':'Light','Первый день недели':'First day of the week','Выберите, с какого дня начинается ваша неделя.':'Choose which day your week starts on.','Выходные':'Days off','Отключите день, который вам не нужен — он исчезнет из календаря (заметки на нём сохранятся, не удалятся).':'Turn off a day you do not need. It disappears from the calendar (its notes are kept, not deleted).','Суббота':'Saturday','Воскресенье':'Sunday','Уведомления':'Notifications','Напоминания приходят, пока приложение открыто.':'Reminders arrive while the app is open.','Напоминания':'Reminders','Разрешить уведомления':'Allow notifications','Цвет акцента':'Accent color','Новые заметки':'New notes','Значения по умолчанию при создании заметки.':'Defaults when creating a note.','Длительность':'Duration','Напоминание о начале':'Start reminder','Новые недели':'New weeks','Переносить расписание':'Copy the schedule','Новая неделя копирует задачи предыдущей. Если выключить, новые недели будут пустыми.':'A new week copies the previous one. If off, new weeks start empty.','Резервная копия':'Backup','Данные хранятся только в этом браузере. Сохраните копию в файл, чтобы не потерять их.':'Data is stored only in this browser. Save a copy to a file so you do not lose it.','Сохранить в файл':'Save to file','Загрузить из файла':'Load from file','Опасная зона':'Danger zone','Удалит все заметки на всех неделях. Это нельзя отменить.':'Deletes every note on every week. This cannot be undone.','Удалить все данные':'Delete all data','Свободный день':'Free day','Нажмите «+», чтобы добавить задачу':'Tap + to add a task','Не удалось сохранить изменения':'Could not save changes','Не удалось загрузить неделю':'Could not load the week','Хранилище недоступно: задачи не сохранятся после закрытия':'Storage unavailable: tasks will not be saved','Новая заметка':'New note','Редактирование':'Editing','Браузер не поддерживает уведомления':'This browser does not support notifications','Уведомления запрещены в браузере':'Notifications are blocked in the browser','Напоминания приходят, пока приложение открыто':'Reminders arrive while the app is open','Изменить':'Edit','Копировать в…':'Copy to…','Переместить в…':'Move to…','Точно удалить?':'Delete for sure?','Точно?':'Sure?','Скопировано:':'Copied:','Перенесено:':'Moved:','Окончание':'Ends','Без напоминания':'No reminder','В момент':'At the time','За 5 мин':'5 min before','За 15 мин':'15 min before','За 30 мин':'30 min before','За 1 час':'1 hour before','например, Отправить отчёт':'e.g. Send the report','мин':'min','Разрешены':'Allowed','Запрещены в настройках браузера':'Blocked in browser settings','Ещё не разрешены':'Not allowed yet','Не поддерживается в этом браузере':'Not supported in this browser','Данные загружены':'Data loaded','Не удалось прочитать файл':'Could not read the file','Это заменит все данные. Продолжить?':'This replaces all data. Continue?','Точно удалить всё?':'Delete everything?','Все данные удалены':'All data deleted','Файл сохранён':'File saved','Хранилище: память браузера (localStorage), данные сохраняются':'Storage: browser memory (localStorage), data is saved','Хранилище недоступно: данные не сохраняются':'Storage unavailable: data is not saved'};
-const T=s=>CF.lang==='en'&&EN[s]||s;
-const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-function initLoc(){
-  LOC=CF.lang==='en'?'en-US':'ru-RU';
-  const f=new Intl.DateTimeFormat(LOC,{weekday:'long'}),g=new Intl.DateTimeFormat(LOC,{weekday:'short'});
-  for(let i=0;i<7;i++){const d=new Date(2023,0,1+i);DAYS[i]=cap(f.format(d));DSH[i]=cap(g.format(d)).replace('.','')}
-}
-const dm=d=>new Intl.DateTimeFormat(LOC,{day:'numeric',month:'long'}).format(d);
-const mon=d=>new Intl.DateTimeFormat(LOC,{month:'short'}).format(d).replace('.','');
-const P=d=>`<svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
-const S=h=>`<svg class="i" viewBox="0 0 24 24">${h}</svg>`;
-const I={set:S('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),ed:S('<path d="M4 20h4L19.2 8.8a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5l3 3"/>'),cp:S('<rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V8a3 3 0 0 1 3-3h7"/>'),mv:S('<path d="M4 12h15M13 6l6 6-6 6"/>'),tr:S('<path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M10 11v6M14 11v6"/>'),ch:S('<path d="M9 6l6 6-6 6"/>'),bk:S('<path d="M15 6l-6 6 6 6"/>'),add:P('M12 5v14M5 12h14'),kb:'<svg class="i" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></g></svg>'};
-$('#add').innerHTML=I.add;$('#pw').innerHTML=I.bk;$('#nw').innerHTML=I.ch;$('#gear').innerHTML=I.set;$('#sback').innerHTML=I.bk;
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
-
-/* ---------- Хранилище: localStorage (ключ planner_tasks) ---------- */
-/* Миграция: старое поле time становится окончанием, начало = окончание − 1 час */
-function norm(t){
-  if(t.time!==undefined&&!t.end){t.end=t.time;t.start=fm(Math.max(0,tm(t.time)-60));delete t.time}
-  if(t.c===undefined)t.c=1;
-  if(t.rs===undefined){t.rs='none';t.re='none';t.off=false}
-}
+Object.assign(I18N.ru,{confirmWord:'УДАЛИТЬ',wipeHint:'Чтобы подтвердить, введите слово УДАЛИТЬ. Будут удалены задачи, недели, настройки и сохранённые данные приложения.',storeIdb:'Хранилище: IndexedDB, данные сохраняются бессрочно',storeLs:'Хранилище: localStorage (резервное), данные сохраняются',persistYes:'защита от автоочистки включена',persistNo:'защита от автоочистки не подтверждена браузером'});
+Object.assign(I18N.ru,{actions:'Действия',editAct:'Изменить',copyTo:'Копировать в...',moveTo:'Переместить в...',delAct:'Удалить',back:'Назад',copiedTo:'Задача скопирована в',movedTo:'Задача перенесена в',chooseDay:'Выберите день'});
+Object.assign(I18N.ru,{pCancel:'Отмена',pOk:'ОК',hUnit:'ч',mUnit:'мин'});
+Object.assign(I18N.en,{pCancel:'Cancel',pOk:'OK',hUnit:'h',mUnit:'min'});
+Object.assign(I18N.en,{actions:'Actions',editAct:'Edit',copyTo:'Copy to...',moveTo:'Move to...',delAct:'Delete',back:'Back',copiedTo:'Task copied to',movedTo:'Task moved to',chooseDay:'Choose a day'});
+Object.assign(I18N.en,{confirmWord:'DELETE',wipeHint:'To confirm, type DELETE. Tasks, weeks, settings and saved app data will be deleted.',storeIdb:'Storage: IndexedDB, data is kept indefinitely',storeLs:'Storage: localStorage (backup), data is kept',persistYes:'protection from automatic clearing is on',persistNo:'browser has not confirmed protection from automatic clearing'});
+const WDAYS={ru:['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'],en:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']};
+const WSHORT={ru:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],en:['Mon','Tue','Wed','Thu','Fri','Sat','Sun']};
+const MGEN={ru:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],en:['January','February','March','April','May','June','July','August','September','October','November','December']};
+const MSHORT={ru:['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
+const PALETTE=['#e8323e','#cd6617','#1e8a4d','#0f8a88','#337ae8','#845ae4','#d33dd3','#e83275'];
+const ACCENTS=['#ff8a3d','#4da3ff','#3fc47a','#a98bff','#ff6f9c'];
+const DURS=[30,45,60,90,120];
+const REMS=['none','0','5','15','30','60'];
+const REM_KEY={none:'r0','0':'r1','5':'r5','15':'r15','30':'r30','60':'r60'};
+const FIRST_ORDER=[1,2,3,4,5,6,0];
+const DEFAULT_CFG={lang:'ru',theme:'auto',start:1,showSat:true,showSun:true,notif:true,accent:0,dur:60,drem:'none',dcol:1,copy:true};
+const BACK=60,PAD=14;
 const ISO=/^\d{4}-\d\d-\d\d$/,HM=/^\d\d:\d\d$/;
-const cleanTasks=a=>(Array.isArray(a)?a:[]).filter(t=>t&&typeof t.id==='string'&&typeof t.title==='string'&&ISO.test(t.date)&&ISO.test(t.week))
-  .map(t=>{try{norm(t)}catch(e){}return t}).filter(t=>HM.test(t.start)&&HM.test(t.end))
-  .map(t=>{if(!(t.c>=0&&t.c<8))t.c=1;if(typeof t.o!=='number')t.o=0;return t});
-let tasks=[],doneWeeks=[],storageOk=true;
-/* Сохраняет весь массив задач целиком. quiet=true — без сообщения об ошибке */
-function saveTasks(quiet){
-  try{
-    localStorage.setItem('planner_tasks',JSON.stringify(tasks));
-    localStorage.setItem('planner_weeks',JSON.stringify(doneWeeks));
-    return true;
-  }catch(e){if(quiet!==true)toast(T('Не удалось сохранить изменения'));return false}
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseKey=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const TODAY=(()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())})();
+const mins=s=>{const[a,b]=s.split(':').map(Number);return a*60+b};
+const fm=m=>{const x=Math.max(0,Math.min(m,1439));return `${pad(Math.floor(x/60))}:${pad(x%60)}`};
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const mi=d=>(d.getDay()+6)%7;
+const t=k=>(I18N[cfg.lang]&&I18N[cfg.lang][k])||I18N.ru[k]||k;
+const fullDay=d=>WDAYS[cfg.lang][mi(d)];
+const ICON={edit:'<path d="M4 20h4L19.2 8.8a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5l3 3"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V8a3 3 0 0 1 3-3h7"/>',move:'<path d="M4 12h15M13 6l6 6-6 6"/>',trash:'<path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M10 11v6M14 11v6"/>',back:'<path d="M15 6l-6 6 6 6"/>',chev:'<path d="M9 6l6 6-6 6"/>'};
+const ico=p=>`<svg viewBox="0 0 24 24">${p}</svg>`;
+const TIMER='<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg>';
+const KEBAB='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>';
+const dayMonth=d=>cfg.lang==='ru'?`${d.getDate()} ${MGEN.ru[d.getMonth()]}`:`${MGEN.en[d.getMonth()]} ${d.getDate()}`;
+
+/* ---------- Постоянное хранение ----------
+   Основное: IndexedDB — данные лежат бессрочно и переживают перезапуск браузера.
+   Резервное: localStorage — копия после каждого сохранения; используется, если IndexedDB недоступна.
+   Данные удаляются только вручную: кнопкой «Удалить все данные» в настройках (с вводом подтверждения). */
+const KEY_T='planner_tasks',KEY_C='planner_cfg',KEY_W='planner_weeks';
+const DB_NAME='planner_db',DB_STORE='kv';
+let db=null,storeMode='none',idbFailed=false,persisted=false,lastSaveError=false;
+let cfg={...DEFAULT_CFG};
+let tasks=[];
+let doneWeeks=[];
+function readJSON(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function lsAvailable(){try{localStorage.setItem('__planner_probe','1');localStorage.removeItem('__planner_probe');return true}catch(e){return false}}
+function sanitizeTasks(list){
+  return (Array.isArray(list)?list:[]).filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string'&&ISO.test(x.date)&&HM.test(x.start)&&HM.test(x.end))
+    .map(x=>({id:x.id,title:x.title,date:x.date,start:x.start,end:x.end,
+      c:(Number.isInteger(x.c)&&x.c>=0&&x.c<8)?x.c:1,
+      rem:REMS.includes(String(x.rem))?String(x.rem):'none'}));
 }
-(function loadAll(){
-  let a='[]',b='[]';
+function sanitizeCfg(){
+  if(!['ru','en'].includes(cfg.lang))cfg.lang='ru';
+  if(!['auto','dark','light'].includes(cfg.theme))cfg.theme='auto';
+  if(!FIRST_ORDER.includes(cfg.start))cfg.start=1;
+  cfg.showSat=cfg.showSat!==false;cfg.showSun=cfg.showSun!==false;
+  cfg.notif=cfg.notif!==false;cfg.copy=cfg.copy!==false;
+  if(!(cfg.accent>=0&&cfg.accent<ACCENTS.length))cfg.accent=0;
+  if(!DURS.includes(cfg.dur))cfg.dur=60;
+  cfg.drem=REMS.includes(String(cfg.drem))?String(cfg.drem):'none';
+  if(!(cfg.dcol>=0&&cfg.dcol<8))cfg.dcol=1;
+}
+function openDB(){
+  return new Promise((res,rej)=>{
+    if(!('indexedDB' in window))return rej(new Error('no-idb'));
+    const req=indexedDB.open(DB_NAME,1);
+    req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(DB_STORE))req.result.createObjectStore(DB_STORE)};
+    req.onsuccess=()=>{const d=req.result;d.onversionchange=()=>d.close();res(d)};
+    req.onerror=()=>rej(req.error);
+    req.onblocked=()=>rej(new Error('blocked'));
+  });
+}
+function idbGet(k){
+  return new Promise((res,rej)=>{
+    const q=db.transaction(DB_STORE,'readonly').objectStore(DB_STORE).get(k);
+    q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);
+  });
+}
+function idbWrite(obj){
+  return new Promise((res,rej)=>{
+    const tx=db.transaction(DB_STORE,'readwrite');const s=tx.objectStore(DB_STORE);
+    for(const k of Object.keys(obj))s.put(obj[k],k);
+    tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error||new Error('abort'));
+  });
+}
+function idbClearAll(){
+  return new Promise((res,rej)=>{
+    const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).clear();
+    tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error||new Error('abort'));
+  });
+}
+function readLocal(){
   try{
-    a=localStorage.getItem('planner_tasks')||'[]';b=localStorage.getItem('planner_weeks')||'[]';
-    localStorage.setItem('planner_check','1');localStorage.removeItem('planner_check');
-  }catch(e){storageOk=false}
-  try{tasks=cleanTasks(JSON.parse(a))}catch(e){tasks=[];try{localStorage.setItem('planner_tasks_bak',a)}catch(_){}}
-  let w=[];try{w=JSON.parse(b)}catch(e){}
-  doneWeeks=[...new Set([...(Array.isArray(w)?w.filter(x=>ISO.test(x)):[]),...tasks.map(t=>t.week)])];
-})();
-/* Новая неделя создаётся один раз как копия ближайшей предыдущей */
-function ensureWeek(w){
-  if(doneWeeks.includes(w))return false;
-  const prev=doneWeeks.filter(k=>k<w).sort().pop();
-  if(prev&&CF.copy){
-    const n=Math.round((parse(w)-parse(prev))/6048e5);
-    tasks.filter(t=>t.week===prev).forEach(t=>{const c={...t,id:uid(),week:w,date:key(addDays(parse(t.date),7*n))};tasks.push(c)});
+    const tk=localStorage.getItem(KEY_T),cf=localStorage.getItem(KEY_C),wk=localStorage.getItem(KEY_W);
+    if(tk===null&&cf===null&&wk===null)return null;
+    return{tasks:tk?JSON.parse(tk):[],cfg:cf?JSON.parse(cf):{},weeks:wk?JSON.parse(wk):[]};
+  }catch(e){return null}
+}
+function applyRaw(raw){
+  cfg={...DEFAULT_CFG,...((raw&&raw.cfg&&typeof raw.cfg==='object')?raw.cfg:{})};
+  sanitizeCfg();
+  tasks=sanitizeTasks(raw?raw.tasks:[]);
+  const w=raw?raw.weeks:[];
+  doneWeeks=Array.isArray(w)?w.filter(x=>typeof x==='string'&&ISO.test(x)):[];
+}
+async function loadData(){
+  try{
+    db=await openDB();
+    const t1=await idbGet('tasks'),c1=await idbGet('cfg'),w1=await idbGet('weeks');
+    storeMode='idb';
+    if(t1===undefined&&c1===undefined&&w1===undefined){
+      // Первый запуск с IndexedDB: переносим данные из localStorage, если они там были
+      const legacy=readLocal();
+      applyRaw(legacy);
+      if(legacy)await persistAll(true);
+    }else{
+      applyRaw({tasks:t1,cfg:c1,weeks:w1});
+    }
+  }catch(e){
+    idbFailed=true;
+    applyRaw(readLocal());
+    storeMode=lsAvailable()?'ls':'none';
   }
-  doneWeeks.push(w);saveTasks();return true;
+}
+/* Сохраняет ВСЕ данные (задачи, недели, настройки). Вызывается после каждого изменения. */
+async function persistAll(silent){
+  const data={tasks,cfg,weeks:doneWeeks};
+  let idbOk=false;
+  if(storeMode==='idb'&&db){
+    try{await idbWrite(data);idbOk=true;idbFailed=false}catch(e){idbFailed=true}
+  }
+  let lsOk=false;
+  try{
+    localStorage.setItem(KEY_T,JSON.stringify(tasks));
+    localStorage.setItem(KEY_C,JSON.stringify(cfg));
+    localStorage.setItem(KEY_W,JSON.stringify(doneWeeks));
+    lsOk=true;
+  }catch(e){}
+  lastSaveError=!(idbOk||lsOk);
+  updateStorageUI();
+  if(lastSaveError&&!silent)toast(t('saveErr'));
+  return idbOk||lsOk;
+}
+function saveTasks(){persistAll()}
+function saveCfg(){persistAll()}
+function saveWeeks(){persistAll()}
+function storageText(){
+  if(lastSaveError)return t('storeBad');
+  if(storeMode==='idb'&&!idbFailed)return t('storeIdb')+' · '+(persisted?t('persistYes'):t('persistNo'));
+  if(storeMode==='ls'||idbFailed)return t('storeLs');
+  return t('storeBad');
+}
+function updateStorageUI(){const el=document.getElementById('stSt');if(el)el.textContent=storageText()}
+/* Ручная очистка: вызывается только после ввода подтверждения */
+async function clearAllData(){
+  try{if(db)await idbClearAll()}catch(e){toast(t('saveErr'))}
+  try{localStorage.removeItem(KEY_T);localStorage.removeItem(KEY_C);localStorage.removeItem(KEY_W);localStorage.removeItem('planner_tasks_bak')}catch(e){}
+  tasks=[];doneWeeks=[];cfg={...DEFAULT_CFG};sanitizeCfg();
+  fired.clear();
+  $('#wipeIn').value='';updateWipeBtn();
+  applyAll(dkey(TODAY));
+  toast(t('wiped'));
+}
+function tasksOn(key){return tasks.filter(x=>x.date===key).sort((a,b)=>mins(a.start)-mins(b.start)||a.id.localeCompare(b.id))}
+
+/* ---------- Дни и недели ----------
+   Пейджер листает только видимые дни (выходные можно скрыть в настройках). */
+const visDay=d=>{const w=d.getDay();if(w===6&&!cfg.showSat)return false;if(w===0&&!cfg.showSun)return false;return true};
+const weekStart=d=>addDays(d,-((d.getDay()-cfg.start+7)%7));
+const weekKey=d=>dkey(weekStart(d));
+let DAYS=[],sel=0,K=7;
+function buildDays(){
+  DAYS=[];
+  for(let i=-BACK-PAD;i<=BACK+PAD;i++){const d=addDays(TODAY,i);if(visDay(d))DAYS.push(d)}
+  const ws=weekStart(TODAY);K=0;
+  for(let j=0;j<7;j++)if(visDay(addDays(ws,j)))K++;
+  if(K<1)K=1;
+}
+const idxFrom=date=>{let i=0;while(i<DAYS.length-1&&DAYS[i]<date)i++;return i};
+function weekFirstAt(i){
+  i=Math.max(0,Math.min(DAYS.length-1,i));
+  const k=weekKey(DAYS[i]);let j=i;
+  while(j>0&&weekKey(DAYS[j-1])===k)j--;
+  return j;
+}
+function rangeLabel(m){
+  const s=addDays(m,6);
+  if(cfg.lang==='ru')return m.getMonth()===s.getMonth()?`${m.getDate()}–${s.getDate()} ${MSHORT.ru[s.getMonth()]}`:`${m.getDate()} ${MSHORT.ru[m.getMonth()]} – ${s.getDate()} ${MSHORT.ru[s.getMonth()]}`;
+  return m.getMonth()===s.getMonth()?`${MSHORT.en[m.getMonth()]} ${m.getDate()}–${s.getDate()}`:`${MSHORT.en[m.getMonth()]} ${m.getDate()} – ${MSHORT.en[s.getMonth()]} ${s.getDate()}`;
+}
+/* Неделя создаётся один раз: копия ближайшей предыдущей сохранённой недели (если включено) */
+function ensureWeek(wk){
+  if(doneWeeks.includes(wk))return false;
+  const prev=doneWeeks.filter(k=>k<wk).sort().pop();
+  if(prev&&cfg.copy){
+    const n=Math.round((parseKey(wk)-parseKey(prev))/6048e5);
+    const src=tasks.filter(x=>weekKey(parseKey(x.date))===prev);
+    src.forEach(x=>tasks.push({...x,id:uid(),date:dkey(addDays(parseKey(x.date),7*n))}));
+    if(src.length)saveTasks();
+  }
+  doneWeeks.push(wk);saveWeeks();return true;
+}
+function ensureAround(i){
+  let ch=false;
+  for(const o of [-7,0,7])ch=ensureWeek(weekKey(addDays(DAYS[i],o)))||ch;
+  if(ch)renderAll();
 }
 
-/* ---------- Состояние ---------- */
-const dayTasks=d=>tasks.filter(t=>t.date===key(d)).sort((a,b)=>tm(a.start)-tm(b.start)||a.o-b.o);
-const ensureFor=d=>{const a=ensureWeek(wk(vstart(d))),b=ensureWeek(wk(addDays(vstart(d),6)));return a||b};
-let cur=vis(today(),1),baseKey='',quietUntil=0,sheetOpen=false,editing=null;
-const stage=$('#stage'),track=$('#track'),sheet=$('#sheet'),scrim=$('#scrim'),ti=$('#ti');
+/* ---------- Пейджер ---------- */
+const pager=$('#pager');
+let stripFirst=null,dragging=false;
+function createPages(){
+  pager.textContent='';
+  for(let i=0;i<DAYS.length;i++){const s=document.createElement('section');s.className='page';s.dataset.i=i;pager.append(s)}
+}
+let pendingEnter=null;
+function durText(min){const h=Math.floor(min/60),m=min%60;if(h&&m)return `${h} ${t('hUnit')} ${m} ${t('mUnit')}`;if(h)return `${h} ${t('hUnit')}`;return `${m} ${t('mUnit')}`}
+function cardHTML(x){
+  const dur=Math.max(0,mins(x.end)-mins(x.start));
+  const pct=Math.min(100,dur/480*100);
+  return `<div class="task${x.id===pendingEnter?' enter':''}" data-id="${x.id}" style="--c:${PALETTE[x.c]}">`+
+    `<div class="trow"><span class="ttitle">${esc(x.title)}</span><span class="dur">${TIMER}<span>${durText(dur)}</span></span><button class="kb" data-id="${x.id}" aria-label="${t('actions')}">${KEBAB}</button></div>`+
+    `<div class="brow"><span class="tm">${x.start}–${x.end}</span><span class="bar"><i data-w="${pct.toFixed(1)}"></i></span></div>`+
+    `</div>`;
+}
+function animateBars(){requestAnimationFrame(()=>pager.querySelectorAll('.bar i[data-w]').forEach(el=>{el.style.width=el.dataset.w+'%'}))}
+function renderPage(i){
+  const d=DAYS[i],list=tasksOn(dkey(d));
+  const head=`<div class="heading"><b>${fullDay(d)}, </b>${dayMonth(d)}</div>`;
+  const body=list.length
+    ?list.map(x=>cardHTML(x)).join('')
+    :`<div class="empty"><svg width="180" height="150" viewBox="0 0 180 150" aria-hidden="true"><ellipse cx="81" cy="100" rx="62" ry="36" style="fill:color-mix(in srgb,var(--acc) 20%,transparent)"/><rect x="25" y="33" width="101" height="95" rx="12" fill="#f6e7d6"/><rect x="25" y="33" width="101" height="28" rx="12" style="fill:var(--acc)"/><rect x="25" y="46" width="101" height="15" style="fill:var(--acc)"/><path d="M48 22v18M90 22v18" stroke="#d8c2ab" stroke-width="5" stroke-linecap="round"/><path d="M48 95l13 13 25-30" fill="none" stroke="#3a2a1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="126" cy="120" r="20" style="fill:var(--acc)"/><path d="M117 120l7 7 12-13" fill="none" stroke="#3a2a1e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M148 14l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" style="fill:var(--acc)"/><path d="M166 50l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" style="fill:var(--acc)"/></svg><h2>${t('free')}</h2><p>${t('tapAdd')}</p></div>`;
+  pager.children[i].innerHTML=head+body;
+}
+function renderAll(){for(let i=0;i<DAYS.length;i++)renderPage(i);pendingEnter=null;animateBars()}
 
-/* ---------- Шапка и вкладки ---------- */
-function rng(m){
-  const s=addDays(m,6),t=today();
-  let r=m.getMonth()===s.getMonth()?`${m.getDate()}–${s.getDate()} ${mon(s)}`:`${m.getDate()} ${mon(m)} – ${s.getDate()} ${mon(s)}`;
-  if(s.getFullYear()!==t.getFullYear())r+=` ${s.getFullYear()}`;
-  return r;
+/* ---------- Полоска дней: индикатор синхронен с пейджером ----------
+   Индикатор — три копии (текущая неделя и соседние, сдвиг на K ячеек).
+   При пересечении границы недели уходящая копия выезжает за край, входящая въезжает.
+   Подписи меняются в середине перехода. row имеет overflow:hidden — край не виден за полоской. */
+const row=$('#row'),labels=$('#labels'),pills=[...row.querySelectorAll('.pill')];
+function buildLabels(){
+  row.style.gridTemplateColumns=`repeat(${K},1fr)`;
+  labels.style.gridTemplateColumns=`repeat(${K},1fr)`;
+  let h='';
+  for(let j=0;j<K;j++){
+    const idx=stripFirst+j,d=DAYS[idx];
+    if(!d)continue;
+    h+=`<button class="dc${dkey(d)===dkey(TODAY)?' today':''}" data-p="${idx}"><small>${WSHORT[cfg.lang][mi(d)]}</small><b>${d.getDate()}</b><i></i></button>`;
+  }
+  labels.innerHTML=h;
 }
-function buildTabs(){
-  const n=$('#tabs');n.textContent='';
-  for(let i=0;i<7;i++){const dow=(CF.start+i)%7,b=document.createElement('button');b.className='tab';b.textContent=DSH[(dow+1)%7];b.dataset.i=i;b.hidden=CF.hide.includes(dow);n.append(b)}
+function paintStrip(off){
+  const cell=row.clientWidth/K;
+  const r=Math.max(0,Math.min(DAYS.length-1,Math.round(off)));
+  const wf=weekFirstAt(r);
+  if(wf!==stripFirst){stripFirst=wf;buildLabels()}
+  pills.forEach((p,k)=>{p.style.width=(cell-4)+'px';p.style.transform=`translateX(${(off-stripFirst+K*(k-1))*cell+2}px)`});
+  labels.querySelectorAll('.dc').forEach(b=>{const idx=+b.dataset.p;b.classList.toggle('on',Math.max(0,1-Math.abs(off-idx))>0.5)});
 }
-function chrome(dir){
-  const m=vstart(cur),ws=$('#ws'),same=key(m)===key(vstart(today()));
-  ws.textContent=rng(m);ws.classList.toggle('cur',same);
-  cols.forEach((c,k)=>c.classList.toggle('act',k===key(cur)));
-  if(dir)ws.animate([{opacity:0,transform:`translateX(${dir*14}px)`},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.22,.8,.2,1)'});
-  document.querySelectorAll('.tab').forEach((b,i)=>{b.classList.toggle('on',i===vi(cur));b.classList.toggle('td',same&&i===vi(today()))});
-}
+function updateHeader(){$('#range').textContent=rangeLabel(weekStart(DAYS[sel]))}
+const curOff=()=>pager.scrollLeft/pager.clientWidth;
 
-/* ---------- Лента дней: горизонтальная карусель на scroll-snap ---------- */
-const cols=new Map();
-function buildCol(d){
-  const c=document.createElement('section');
-  c.className='dayc';c.dataset.date=key(d);
-  c.innerHTML=`<div class="dh"><h1>${DAYS[d.getDay()]}</h1><span>${dm(d)}</span></div><ul class="list"></ul>`;
-  renderList(c);return c;
-}
-function renderList(c,flash){
-  const ul=$('.list',c),ts=dayTasks(parse(c.dataset.date));ul.textContent='';
-  if(!ts.length){ul.innerHTML=`<li class="empty"><b>${T('Свободный день')}</b>${T('Нажмите «+», чтобы добавить задачу')}</li>`;return}
-  ts.forEach(t=>{
-    const li=document.createElement('li');li.className='task'+(t.off?' off':'')+(t.id===flash?' new':'');li.dataset.id=t.id;li.style.setProperty('--c',COL[t.c]);
-    li.innerHTML=`<button class="tmain"><span class="tn"></span><span class="tt"></span></button><button class="kb" aria-label="Меню задачи">${I.kb}</button>`;
-    $('.tn',li).textContent=t.title;$('.tt',li).textContent=`${t.start}–${t.end}`;ul.append(li);
-  });
-}
-const renderAll=flash=>cols.forEach(c=>renderList(c,flash));
-function centerOn(d,smooth){
-  const c=cols.get(key(d));if(!c)return;
-  track.scrollTo({left:c.offsetLeft-(track.clientWidth-c.offsetWidth)/2,behavior:smooth?'smooth':'auto'});
-}
-/* Лента собирается из дней одной недели; при смене недели пересоздаётся целиком */
-function buildTrack(center){
-  const base=vstart(center);baseKey=key(base);
-  track.textContent='';cols.clear();
-  for(let i=0;i<7;i++){const d=addDays(base,i);if(hid(d))continue;const c=buildCol(d);cols.set(key(d),c);track.append(c)}
-  centerOn(center,false);quietUntil=performance.now()+150;
-}
-/* Пока палец ведёт ленту, активный день и вкладки обновляются сразу */
-let sraf=0;
-track.addEventListener('scroll',()=>{
-  if(sraf||performance.now()<quietUntil)return;
-  sraf=requestAnimationFrame(()=>{
-    sraf=0;
-    const mid=track.scrollLeft+track.clientWidth/2;let best=null,bd=1e9;
-    cols.forEach(c=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=c}});
-    if(!best||best.dataset.date===key(cur))return;
-    cur=parse(best.dataset.date);if(ensureFor(cur))renderAll();chrome(0);
-  });
+let raf=0,settleT=0;
+pager.addEventListener('scroll',()=>{
+  if(!raf)raf=requestAnimationFrame(()=>{raf=0;paintStrip(curOff())});
+  clearTimeout(settleT);settleT=setTimeout(settle,150);
 },{passive:true});
-function goTo(date,dir){
-  if(sheetOpen)return;
-  if(key(vstart(date))===baseKey&&cols.has(key(date))){cur=date;chrome(0);quietUntil=performance.now()+700;centerOn(date,true);return}
-  cur=date;ensureFor(date);buildTrack(date);chrome(dir||0);
-  track.animate([{opacity:0,transform:`translateX(${(dir||1)*36}px)`},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.22,.8,.2,1)'});
+function settle(){
+  const i=Math.max(0,Math.min(DAYS.length-1,Math.round(curOff())));
+  if(i!==sel){sel=i;updateHeader();ensureAround(i)}
+  paintStrip(curOff());
 }
-const goDay=n=>goTo(vis(addDays(cur,n),n),n);
-const goWeek=n=>goTo(vis(addDays(cur,7*n),n),n);
-$('#tabs').addEventListener('click',e=>{
-  const b=e.target.closest('.tab');if(!b)return;
-  const i=+b.dataset.i;if(i===vi(cur))return;
-  goTo(addDays(vstart(cur),i),i>vi(cur)?1:-1);
-});
-/* Свайп по строке недели листает недели */
-function swipe(el,onSwipe){
-  let s=null;
-  el.addEventListener('pointerdown',e=>{
-    if(sheetOpen||(e.pointerType==='mouse'&&e.button!==0))return;
-    s={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),lock:false};
-  });
-  el.addEventListener('pointermove',e=>{
-    if(!s||e.pointerId!==s.id||s.lock)return;
-    const dx=e.clientX-s.x,dy=e.clientY-s.y;
-    if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.6){s.lock=true;try{el.setPointerCapture(e.pointerId)}catch(_){}}
-    else if(Math.abs(dy)>10)s=null;
-  });
-  const end=cancel=>e=>{
-    if(!s||e.pointerId!==s.id)return;
-    const {lock,t}=s,dx=e.clientX-s.x;s=null;if(!lock||cancel)return;
-    const v=Math.abs(dx)/(performance.now()-t);
-    if(Math.abs(dx)>50||(v>.4&&Math.abs(dx)>25))onSwipe(dx<0?1:-1);
-  };
-  el.addEventListener('pointerup',end(false));el.addEventListener('pointercancel',end(true));
+function go(i,smooth=true){
+  i=Math.max(0,Math.min(DAYS.length-1,i));
+  pager.scrollTo({left:i*pager.clientWidth,behavior:smooth?'smooth':'auto'});
 }
-swipe($('#wk'),goWeek);
+function goWeek(n){go(weekFirstAt(idxFrom(addDays(DAYS[sel],7*n))))}
+function centerNow(){
+  if(!pager.clientWidth)return;
+  pager.scrollLeft=sel*pager.clientWidth;
+  paintStrip(sel);
+}
+labels.addEventListener('click',e=>{const b=e.target.closest('.dc');if(b)go(+b.dataset.p)});
+$('#prev').onclick=()=>goWeek(-1);
+$('#next').onclick=()=>goWeek(1);
+if('ResizeObserver' in window)new ResizeObserver(()=>centerNow()).observe(pager);
+window.addEventListener('resize',centerNow);
+window.addEventListener('load',centerNow);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(centerNow);
 
-/* ---------- Всплывающее меню ---------- */
-let popA=null;
-function fillPop(items){
-  const pop=$('#pop');pop.textContent='';
-  items.forEach(it=>{
-    const b=document.createElement('button');b.className='pi'+(it.cls?' '+it.cls:'')+(it.head?' hd2':'');b.disabled=!!it.dis;
-    b.innerHTML=`${it.ic?`<i>${it.ic}</i>`:''}<span></span>${it.chev?`<em>${I.ch}</em>`:''}`;
-    $('span',b).textContent=it.label;
-    b.onclick=()=>{if(it.fn(b)!==false)hidePop()};pop.append(b);
-  });
-}
-function placePop(){
-  const pop=$('#pop'),r=popA.getBoundingClientRect(),h=pop.offsetHeight,w=232;
-  let left=r.right-w,top=r.bottom+6;
-  left=Math.max(8,Math.min(innerWidth-w-8,left));if(top+h>innerHeight-8)top=Math.max(8,r.top-h-6);
-  pop.style.left=left+'px';pop.style.top=top+'px';
-}
-function showPop(anchor,items){
-  popA=anchor;fillPop(items);placePop();
-  $('#pop').classList.add('on');$('#pscr').classList.add('on');
-}
-function hidePop(){$('#pop').classList.remove('on');$('#pscr').classList.remove('on')}
-$('#pscr').onclick=hidePop;
-$('#pw').onclick=()=>goWeek(-1);$('#nw').onclick=()=>goWeek(1);
-function doDelete(t){
-  const li=$(`.task[data-id="${t.id}"]`,track);if(li)li.classList.add('out');
-  const k=tasks.indexOf(t);if(k>-1)tasks.splice(k,1);saveTasks();
-  setTimeout(()=>renderAll(),230);
-}
-const nextO=d=>{const a=dayTasks(d);return a.length?Math.max(...a.map(x=>x.o))+1:0};
-function taskMenu(btn,t){
-  const dayName=i=>DAYS[(i+1)%7];
-  const copyTo=i=>{const d=dow2d(i),c={...t,id:uid(),week:wk(d),date:key(d),o:nextO(d)};tasks.push(c);saveTasks();renderAll();toast(`${T('Скопировано:')} ${dayName(i)}`)};
-  const moveTo=i=>{
-    const d=dow2d(i),o=nextO(d);
-    t.week=wk(d);t.date=key(d);t.o=o;saveTasks();
-    const li=$(`.task[data-id="${t.id}"]`,track);if(li)li.classList.add('out');
-    setTimeout(()=>renderAll(),230);toast(`${T('Перенесено:')} ${dayName(i)}`);
-  };
-  const main=()=>[
-    {label:T('Изменить'),ic:I.ed,fn:()=>openSheet(t)},
-    {label:T('Копировать в…'),ic:I.cp,chev:1,fn:()=>{fillPop(sub('c'));placePop();return false}},
-    {label:T('Переместить в…'),ic:I.mv,chev:1,fn:()=>{fillPop(sub('m'));placePop();return false}},
-    {label:T('Удалить'),cls:'dg',ic:I.tr,fn:b=>{
-      if(!b.dataset.arm){b.dataset.arm=1;$('span',b).textContent=T('Точно удалить?');return false}
-      doDelete(t);
-    }}
-  ];
-  const sub=m=>[{head:1,ic:I.bk,label:m==='c'?T('Копировать в…'):T('Переместить в…'),fn:()=>{fillPop(main());placePop();return false}},
-    ...[0,1,2,3,4,5,6].map(k=>(CF.start+k)%7).filter(i=>i!==idx(parse(t.date))&&!CF.hide.includes(i)).map(i=>({label:dayName(i),fn:()=>m==='c'?copyTo(i):moveTo(i)}))];
-  showPop(btn,main());
-}
-stage.addEventListener('click',e=>{
-  const c=e.target.closest('.dayc');if(!c)return;
-  if(c.dataset.date!==key(cur)){goTo(parse(c.dataset.date));return}
-  const b=e.target.closest('button');if(!b)return;
-  const t=tasks.find(x=>x.id===b.closest('.task')?.dataset.id);if(!t)return;
-  if(b.classList.contains('kb'))taskMenu(b,t);else if(b.classList.contains('tmain'))openSheet(t);
+/* ---------- Список задач: открыть, удалить ---------- */
+pager.addEventListener('click',e=>{
+  const kb=e.target.closest('.kb');
+  if(kb){
+    e.stopPropagation();
+    if(amenu.classList.contains('on')&&actFor===kb.dataset.id){closeActionMenu();return}
+    actFor=kb.dataset.id;actAnchor=kb;actMode=null;
+    renderMainMenu();placeMenu(kb);
+    return;
+  }
+  const card=e.target.closest('.task');
+  if(card){closeActionMenu();const x=tasks.find(y=>y.id===card.dataset.id);if(x)openSheet(x)}
 });
-
-/* ---------- Циферблат (24 часа): HTML + transform, без перерисовки SVG ---------- */
-const clock=$('#clock'),hand=$('#hand'),ln=$('.ln',hand),kn=$('.kn',hand);
-let tp={w:'s',ph:'h',h:12,m:0},ha=0,dragging=false,moved=false,rect=null,selH=null,selM=null,lastR=-1,raf=0,pe=null;
-const lbl={h:{},m:{}};
-(function(){
-  const mk=(g,R,k,inner,txt)=>{
-    const d=document.createElement('div'),a=k*Math.PI/6;d.className='lbl'+(inner?' in':'');
-    d.style.left=(50+R/2.4*Math.sin(a))+'%';d.style.top=(50-R/2.4*Math.cos(a))+'%';d.textContent=txt;g.append(d);return d;
-  };
-  for(let k=0;k<12;k++){lbl.h[k]=mk($('#gh'),92,k,0,k);lbl.h[12+k]=mk($('#gh'),60,k,1,12+k);lbl.m[k*5]=mk($('#gm'),92,k,0,pad(k*5))}
-})();
-const eTh=$('#th'),eTm=$('#tmn'),eGh=$('#gh'),eGm=$('#gm');
-let sH='',sM='',sPh='',cpx=232;
-function refreshTP(anim,raw){
-  const hr=tp.ph==='h',inner=hr&&tp.h>=12,H=pad(tp.h),M=pad(tp.m);
-  if(H!==sH){eTh.textContent=sH=H}
-  if(M!==sM){eTm.textContent=sM=M}
-  if(tp.ph!==sPh){sPh=tp.ph;eTh.classList.toggle('on',hr);eTm.classList.toggle('on',!hr);eGh.classList.toggle('off',!hr);eGm.classList.toggle('off',hr)}
-  const nh=(hr&&lbl.h[tp.h])||null,nm=(!hr&&lbl.m[tp.m])||null;
-  if(nh!==selH){if(selH)selH.classList.remove('sel');if(nh)nh.classList.add('sel');selH=nh}
-  if(nm!==selM){if(selM)selM.classList.remove('sel');if(nm)nm.classList.add('sel');selM=nm}
-  const R=inner?60:92;
-  if(!anim)hand.classList.add('drag');
-  if(R!==lastR){lastR=R;ln.style.transform=`scaleY(${R/92})`;kn.style.transform=`translateY(${-R*cpx/240}px)`}
-  const target=raw!==undefined?raw:hr?(tp.h%12)*30:tp.m*6;
-  ha+=((target-ha)%360+540)%360-180;
-  hand.style.transform=`rotate(${ha}deg)`;
-  if(!anim){hand.getBoundingClientRect();hand.classList.remove('drag')}
-}
-function pickTP(e,drag){
-  const x=(e.clientX-rect.left)/rect.width*240-120,y=(e.clientY-rect.top)/rect.height*240-120;
-  const a=(Math.atan2(x,-y)*180/Math.PI+360)%360;
-  if(tp.ph==='h')tp.h=Math.round(a/30)%12+(Math.hypot(x,y)<76?12:0);else tp.m=Math.round(a/6)%60;
-  refreshTP(true,drag?a:undefined);
-}
-clock.addEventListener('pointerdown',e=>{clock.setPointerCapture(e.pointerId);rect=clock.getBoundingClientRect();dragging=true;moved=false;pickTP(e,false)});
-clock.addEventListener('pointermove',e=>{
-  if(!dragging)return;
-  if(!moved){moved=true;hand.classList.add('drag')}
-  pe=e;if(!raf)raf=requestAnimationFrame(()=>{raf=0;pickTP(pe,true)});
-});
-const clockEnd=()=>{
-  if(!dragging)return;dragging=false;
-  if(raf){cancelAnimationFrame(raf);raf=0;pickTP(pe,true)}
-  hand.classList.remove('drag');
-  if(moved)refreshTP(true);
-  if(tp.ph==='h')setTimeout(()=>{if(tp.ph==='h'&&$('#tp').classList.contains('on')){tp.ph='m';refreshTP(true)}},230);
-};
-clock.addEventListener('pointerup',clockEnd);clock.addEventListener('pointercancel',clockEnd);
-$('#th').onclick=()=>{tp.ph='h';refreshTP(true)};
-$('#tmn').onclick=()=>{tp.ph='m';refreshTP(true)};
-function openTP(w){
-  const [h,m]=st[w==='s'?'start':'end'].split(':').map(Number);
-  tp={w,ph:'h',h,m};lastR=-1;sH=sM=sPh='';cpx=clock.clientWidth;refreshTP(false);$('#tp').classList.add('on');$('#tscrim').classList.add('on');
-}
-function closeTP(){$('#tp').classList.remove('on');$('#tscrim').classList.remove('on')}
-$('#tc').onclick=closeTP;$('#tscrim').onclick=closeTP;
-$('#tok').onclick=()=>{
-  const v=tp.h*60+tp.m;
-  if(tp.w==='s'){
-    let e=tm(st.end);
-    if(e<=v)e=Math.min(v+60,1439);
-    st.start=fm(e<=v?e-1:v);st.end=fm(e);
-  }else st.end=fm(v);
-  closeTP();syncSheet();
-};
 
 /* ---------- Окно задачи ---------- */
-let st={},snap='';
-const fill=(sel)=>{sel.innerHTML=RM.map(([v,l])=>`<option value="${v}">${T(l)}</option>`).join('')};
-fill($('#rs'));fill($('#re'));
-$('#cols').innerHTML=COL.map((c,i)=>`<button class="col" data-c="${i}" style="--c:${c}" aria-label="Цвет ${i+1}"></button>`).join('');
-const valid=()=>ti.value.trim()&&tm(st.end)>tm(st.start);
-function syncSheet(){
-  $('#bs').textContent=st.start;$('#be').textContent=st.end;
-  $('#be').classList.toggle('bad',tm(st.end)<=tm(st.start));
-  $('#rs').value=st.rs;$('#re').value=st.re;
-  document.querySelectorAll('.col').forEach(b=>b.classList.toggle('on',+b.dataset.c===st.c));
-  $('#off').setAttribute('aria-checked',st.off);
-  $('#save').disabled=!valid();
+const sheet=$('#sheet'),scrim=$('#scrim');
+let editing=null,colorIdx=1;
+function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),3200)}
+function confirmBtn(btn,label,fn){
+  let orig='',tm=0;
+  btn.addEventListener('click',()=>{
+    if(!btn.classList.contains('arm')){orig=btn.textContent;btn.classList.add('arm');btn.textContent=label;clearTimeout(tm);tm=setTimeout(()=>{btn.classList.remove('arm');btn.textContent=orig},2800);return}
+    clearTimeout(tm);btn.classList.remove('arm');btn.textContent=orig;fn();
+  });
 }
-const dirty=()=>JSON.stringify([ti.value,st])!==snap;
-function openSheet(t){
-  if(sheetOpen)return;sheetOpen=true;editing=t||null;
-  st=t?{start:t.start,end:t.end,c:t.c,rs:t.rs,re:t.re,off:t.off}:{start:'12:00',end:fm(720+CF.dur),c:CF.dcol,rs:CF.drem,re:'none',off:false};
-  ti.value=t?t.title:'';$('#dl').hidden=!t;resetDl();
-  $('#sht').textContent=`${t?T('Редактирование'):T('Новая заметка')} · ${DAYS[(t?parse(t.date):cur).getDay()]}`;
-  snap=JSON.stringify([ti.value,st]);syncSheet();
-  scrim.classList.add('on');sheet.classList.add('on');sheet.scrollTop=0;
+function renderColors(){
+  $('#colors').innerHTML=PALETTE.map((c,i)=>`<button class="sw${i===colorIdx?' on':''}" style="background:${c}" data-i="${i}" aria-label="${i+1}"></button>`).join('');
 }
-function closeSheet(){sheetOpen=false;closeTP();scrim.classList.remove('on');sheet.classList.remove('on');ti.blur()}
-function tryClose(){
-  if(!dirty())return closeSheet();
-  const f=$('.ft');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');
+function fillDays(base){
+  const mon=weekStart(parseKey(base));
+  let h='';
+  for(let j=0;j<7;j++){
+    const d=addDays(mon,j);if(!visDay(d))continue;
+    const k=dkey(d);
+    h+=`<option value="${k}"${k===base?' selected':''}>${fullDay(d)}, ${dayMonth(d)}</option>`;
+  }
+  $('#day').innerHTML=h;
 }
-function ensurePerm(){
-  if(!('Notification' in window)){toast(T('Браузер не поддерживает уведомления'));return Promise.resolve()}
-  if(Notification.permission==='default')return Notification.requestPermission().then(p=>{if(p!=='granted')toast(T('Уведомления запрещены в браузере'));syncSettings()}).catch(()=>{});
-  if(Notification.permission==='denied')toast(T('Уведомления запрещены в браузере'));else toast(T('Напоминания приходят, пока приложение открыто'));
-  return Promise.resolve();
+function fillRems(v){
+  $('#rem').innerHTML=REMS.map(r=>`<option value="${r}"${r===v?' selected':''}>${t(REM_KEY[r])}</option>`).join('');
 }
-$('#bs').onclick=()=>openTP('s');$('#be').onclick=()=>openTP('e');
-$('#rs').onchange=e=>{st.rs=e.target.value;if(st.rs!=='none')ensurePerm()};
-$('#re').onchange=e=>{st.re=e.target.value;if(st.re!=='none')ensurePerm()};
-$('#cols').onclick=e=>{const b=e.target.closest('.col');if(b){st.c=+b.dataset.c;syncSheet()}};
-$('#off').onclick=()=>{st.off=!st.off;syncSheet()};
-ti.addEventListener('input',syncSheet);
-ti.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ti.blur()}});
-$('#cn').onclick=closeSheet;scrim.onclick=tryClose;
-let dlArm=false,dlT;
-function resetDl(){dlArm=false;clearTimeout(dlT);const b=$('#dl');b.textContent=T('Удалить');b.classList.remove('arm')}
-$('#dl').onclick=()=>{
-  if(!dlArm){dlArm=true;$('#dl').textContent=T('Точно?');$('#dl').classList.add('arm');dlT=setTimeout(resetDl,2600);return}
-  const t=editing;closeSheet();doDelete(t);
-};
-$('#save').onclick=()=>{
-  if(!valid())return;
-  const f={title:ti.value.trim().replace(/\s+/g,' '),...st};let t=editing;
-  if(t)Object.assign(t,f);
-  else{const day=dayTasks(cur);t={id:uid(),week:wk(cur),date:key(cur),o:day.length?Math.max(...day.map(x=>x.o))+1:0,...f};tasks.push(t)}
-  saveTasks();closeSheet();renderAll(t.id);
-};
+function validate(){
+  const s=$('#start').value,e=$('#end').value,okT=$('#title').value.trim().length>0;
+  const okTime=!!(s&&e&&mins(e)>=mins(s));
+  $('#err').textContent=(s&&e&&!okTime)?t('endErr'):'';
+  $('#save').disabled=!(okT&&okTime);
+}
+function openSheet(task){
+  editing=task||null;
+  const base=task?task.date:dkey(DAYS[sel]);
+  $('#sheetT').textContent=(task?t('edit'):t('newNote'))+' · '+fullDay(parseKey(base));
+  $('#title').value=task?task.title:'';
+  setTime('start',task?task.start:'12:00');
+  setTime('end',task?task.end:fm(720+cfg.dur));
+  colorIdx=task?task.c:cfg.dcol;
+  fillDays(base);fillRems(task?task.rem:cfg.drem);
+  $('#del').hidden=!task;$('#copy').hidden=!task;
+  renderColors();validate();
+  scrim.classList.add('on');sheet.classList.add('on');
+}
+function closeSheet(){scrim.classList.remove('on');sheet.classList.remove('on');$('#title').blur()}
+function formTask(){
+  return{title:$('#title').value.trim().replace(/\s+/g,' '),date:$('#day').value,start:$('#start').value,end:$('#end').value,c:colorIdx,rem:$('#rem').value};
+}
+function askNotifPermission(){
+  if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().then(updatePermUI).catch(()=>{});
+}
 $('#add').onclick=()=>openSheet(null);
-addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if($('#tp').classList.contains('on'))closeTP();else if($('#pop').classList.contains('on'))hidePop();else if($('#set').classList.contains('on'))$('#set').classList.remove('on');else if(sheetOpen)tryClose();return}
-  if(sheetOpen||$('#set').classList.contains('on')||e.target.closest('textarea,select'))return;
-  if(e.key==='ArrowLeft')goDay(-1);else if(e.key==='ArrowRight')goDay(1);
+scrim.onclick=closeSheet;
+$('#close').onclick=()=>{closeSheet();settings.classList.remove('on');menu.classList.remove('on')};
+['#title','#start','#end'].forEach(s=>$(s).addEventListener('input',validate));
+$('#colors').onclick=e=>{const b=e.target.closest('.sw');if(!b)return;colorIdx=+b.dataset.i;renderColors()};
+$('#save').onclick=()=>{
+  const f=formTask();
+  if(editing)Object.assign(editing,f);else tasks.push({id:uid(),...f});
+  if(f.rem!=='none')askNotifPermission();
+  saveTasks();closeSheet();renderAll();
+};
+$('#copy').onclick=()=>{tasks.push({id:uid(),...formTask()});saveTasks();closeSheet();renderAll();toast(t('copied'))};
+confirmBtn($('#del'),t('delSure'),()=>{
+  if(!editing)return;
+  tasks=tasks.filter(x=>x.id!==editing.id);saveTasks();closeSheet();renderAll();
 });
 
-/* ---------- Экран настроек ---------- */
-const tg=(s,v)=>$(s).setAttribute('aria-checked',v);
-const sw2=(s,list,c)=>{$(s).innerHTML=list.map((col,i)=>`<button class="col${i===c?' on':''}" data-c="${i}" style="--c:${col}" aria-label="${i+1}"></button>`).join('')};
-const permText=()=>T(!('Notification' in window)?'Не поддерживается в этом браузере':Notification.permission==='granted'?'Разрешены':Notification.permission==='denied'?'Запрещены в настройках браузера':'Ещё не разрешены');
-function syncSettings(){
-  $('#cLang').value=CF.lang;$('#cTheme').value=CF.theme;
-  $('#cStart').innerHTML=[0,1,2,3,4,5,6].map(k=>`<button class="chip${CF.start===k?' on':''}" data-k="${k}">${DSH[(k+1)%7]}</button>`).join('');
-  tg('#hSat',!CF.hide.includes(5));tg('#hSun',!CF.hide.includes(6));tg('#cNotif',CF.notif);tg('#cCopy',CF.copy);
-  $('#permSt').textContent=permText();
-  $('#stSt').textContent=T(storageOk?'Хранилище: память браузера (localStorage), данные сохраняются':'Хранилище недоступно: данные не сохраняются');
-  sw2('#cAcc',ACC,CF.acc);sw2('#cDcol',COL,CF.dcol);
-  $('#cDur').innerHTML=[30,45,60,90,120].map(n=>`<option value="${n}">${n} ${T('мин')}</option>`).join('');$('#cDur').value=CF.dur;
-  fill($('#cRem'));$('#cRem').value=CF.drem;
+/* ---------- Меню действий над задачей (три точки) ----------
+   Меню лежит вне прокручиваемых областей, поэтому его не обрезает список.
+   Открывается у кнопки, не выходит за экран, закрывается по нажатию снаружи и после действия. */
+const amenu=$('#amenu');
+let actFor=null,actAnchor=null,actMode=null;
+function closeActionMenu(){amenu.classList.remove('on');actFor=null;actAnchor=null;actMode=null}
+function placeMenu(anchor){
+  amenu.classList.add('on');
+  const r=anchor.getBoundingClientRect(),vw=window.innerWidth,vh=window.innerHeight;
+  const w=amenu.offsetWidth,h=amenu.offsetHeight;
+  let left=r.right-w;left=Math.max(8,Math.min(vw-w-8,left));
+  let top=r.bottom+6;if(top+h>vh-8)top=Math.max(8,r.top-h-6);
+  amenu.style.left=left+'px';amenu.style.top=top+'px';
 }
-function translateStatic(){
-  ['#sheet','#tp','#set'].forEach(sel=>{
-    const w=document.createTreeWalker($(sel),NodeFilter.SHOW_TEXT);let n;
-    while(n=w.nextNode()){if(n._o===undefined)n._o=n.nodeValue;const k=n._o.trim();if(k)n.nodeValue=n._o.replace(k,()=>T(k))}
-  });
+function renderMainMenu(){
+  const items=[['edit',t('editAct')],['copy',t('copyTo')],['move',t('moveTo')],['trash',t('delAct')]];
+  amenu.innerHTML=items.map(([k,l])=>`<button type="button" data-act="${k}" class="${k==='trash'?'dg':''}">${ico(ICON[k])}<span>${l}</span>${(k==='copy'||k==='move')?`<span class="chev">${ico(ICON.chev)}</span>`:''}</button>`).join('');
 }
-function applyCfg(){
-  initLoc();
-  const R=document.documentElement,dark=CF.theme==='dark'||(CF.theme==='auto'&&!matchMedia('(prefers-color-scheme: light)').matches);
-  R.dataset.theme=dark?'dark':'light';R.style.setProperty('--ac',ACC[CF.acc]);R.lang=CF.lang;
-  $('meta[name=theme-color]').content=dark?'#14100d':'#faf6f1';
-  fill($('#rs'));fill($('#re'));buildTabs();ti.placeholder=T('например, Отправить отчёт');
-  syncSettings();translateStatic();if(baseKey)chrome(0);
+function renderDayMenu(mode,task){
+  const mon=weekStart(parseKey(task.date));
+  let h=`<button type="button" data-act="back" class="hd">${ico(ICON.back)}<span>${mode==='copy'?t('copyTo'):t('moveTo')}</span></button>`;
+  for(let j=0;j<7;j++){
+    const d=addDays(mon,j);if(!visDay(d))continue;
+    const k=dkey(d);
+    if(mode==='move'&&k===task.date)continue;
+    h+=`<button type="button" data-day="${k}"><span>${fullDay(d)}, ${dayMonth(d)}</span></button>`;
+  }
+  amenu.innerHTML=h;
 }
-{const mq=matchMedia('(prefers-color-scheme: light)'),f=()=>{if(CF.theme==='auto')applyCfg()};if(mq.addEventListener)mq.addEventListener('change',f);else if(mq.addListener)mq.addListener(f)}
-function refreshView(){
-  cur=vis(cur,1);ensureFor(cur);buildTrack(cur);chrome(0);
+function copyOrMove(task,day,mode){
+  if(mode==='copy'){
+    const copy={...task,id:uid(),date:day};
+    tasks.push(copy);pendingEnter=copy.id;
+    saveTasks();
+    toast(`${t('copiedTo')} ${fullDay(parseKey(day))}`);
+  }else{
+    task.date=day;pendingEnter=task.id;
+    saveTasks();
+    toast(`${t('movedTo')} ${fullDay(parseKey(day))}`);
+  }
+  closeActionMenu();
+  if(mode==='move'){const li=pager.querySelector(`.task[data-id="${task.id}"]`);if(li)li.classList.add('out');setTimeout(renderAll,280)}
+  else renderAll();
 }
-const change=(k,v,view)=>{CF[k]=v;saveCF();applyCfg();if(view)refreshView()};
-$('#gear').onclick=()=>{syncSettings();$('#set').classList.add('on')};
-$('#sback').onclick=()=>$('#set').classList.remove('on');
-$('#cLang').onchange=e=>change('lang',e.target.value,1);
-$('#cTheme').onchange=e=>change('theme',e.target.value);
-$('#cStart').onclick=e=>{const b=e.target.closest('.chip');if(b)change('start',+b.dataset.k,1)};
-const togDay=k=>change('hide',CF.hide.includes(k)?CF.hide.filter(x=>x!==k):[...CF.hide,k],1);
-$('#hSat').onclick=()=>togDay(5);$('#hSun').onclick=()=>togDay(6);
-$('#cNotif').onclick=()=>{change('notif',!CF.notif);if(CF.notif&&'Notification' in window&&Notification.permission==='default')ensurePerm()};
-$('#bPerm').onclick=()=>ensurePerm().then(syncSettings);
-$('#cAcc').onclick=e=>{const b=e.target.closest('.col');if(b)change('acc',+b.dataset.c)};
-$('#cDur').onchange=e=>change('dur',+e.target.value);
-$('#cRem').onchange=e=>change('drem',e.target.value);
-$('#cDcol').onclick=e=>{const b=e.target.closest('.col');if(b)change('dcol',+b.dataset.c)};
-$('#cCopy').onclick=()=>change('copy',!CF.copy);
-function twoStep(id,msg,fn){
-  const b=$(id);let t=null,o='';
-  b.addEventListener('click',()=>{
-    if(t){clearTimeout(t);t=null;b.textContent=o;b.classList.remove('arm');fn();return}
-    o=b.textContent;b.textContent=T(msg);b.classList.add('arm');
-    t=setTimeout(()=>{t=null;b.textContent=o;b.classList.remove('arm')},3000);
-  });
+amenu.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!actFor)return;
+  const task=tasks.find(x=>x.id===actFor);
+  if(!task){closeActionMenu();return}
+  if(b.dataset.day){copyOrMove(task,b.dataset.day,actMode);return}
+  const a=b.dataset.act;
+  if(a==='back'){renderMainMenu();placeMenu(actAnchor);return}
+  if(a==='edit'){closeActionMenu();openSheet(task);return}
+  if(a==='copy'||a==='move'){actMode=a;renderDayMenu(a,task);placeMenu(actAnchor);return}
+  if(a==='trash'){
+    if(!b.dataset.arm){
+      b.dataset.arm='1';b.querySelector('span').textContent=t('delSure');return;
+    }
+    tasks=tasks.filter(x=>x.id!==task.id);
+    saveTasks();closeActionMenu();renderAll();
+  }
+});
+document.addEventListener('pointerdown',e=>{
+  if(!amenu.classList.contains('on'))return;
+  if(amenu.contains(e.target)||e.target.closest('.kb'))return;
+  closeActionMenu();
+},true);
+pager.addEventListener('scroll',closeActionMenu,{passive:true});
+window.addEventListener('resize',closeActionMenu);
+
+/* ---------- Круглый выбор времени (SVG) ----------
+   Часы: внешнее кольцо 0–11, внутреннее 12–23 (0 и 12 вверху).
+   Минуты: внешнее кольцо 00–55. Стрелка плавно поворачивается; при перетаскивании следует за пальцем. */
+const tpEl=$('#tp'),tpOv=$('#tpOv'),tpSvg=$('#tpSvg'),tpH=$('#tpH'),tpM=$('#tpM');
+const tpS={which:'start',mode:'h',h:12,m:0,drag:false};
+const SVGNS='http://www.w3.org/2000/svg';
+const RO=90,RI=56,TP_MID=73;
+let hand=null,selC=null,gLab=null,labs=[],angNow=0,tpEndR=RO,tpRaf=0,tpFrom=0,tpTo=0,tpT0=0;
+function svgEl(tag,attrs,parent){const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function setTime(w,v){$('#'+w).value=v;$('#'+w+'Txt').textContent=v}
+function ptAt(a,r){const rad=a*Math.PI/180;return[120+r*Math.sin(rad),120-r*Math.cos(rad)]}
+function tpStatic(){
+  tpSvg.textContent='';
+  svgEl('circle',{cx:120,cy:120,r:118,class:'fbg'},tpSvg);
+  hand=svgEl('line',{x1:120,y1:120,x2:120,y2:120,class:'hand'},tpSvg);
+  selC=svgEl('circle',{cx:120,cy:120,r:16,class:'sel-c'},tpSvg);
+  gLab=svgEl('g',{class:'glab'},tpSvg);
+  svgEl('circle',{cx:120,cy:120,r:4,class:'ctr'},tpSvg);
 }
-async function saveFile(name,text){
-  try{
-    const c=window.claude&&await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),1500))]);
-    if(c){await c.save({filename:name,data:text});return true}
-  }catch(e){if(e&&e.code==='declined')return false}
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;
-  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return true;
+function mkLab(v,k,r,inner,text){
+  const[x,y]=ptAt(k*30,r);
+  const node=svgEl('text',{x:x,y:y,class:'lab'+(inner?' in':'')},gLab);
+  node.textContent=text;
+  return{v:v,el:node};
 }
-$('#bExp').onclick=async()=>{
-  try{if(await saveFile(`planner-backup-${key(new Date())}.json`,JSON.stringify({app:'planner',v:1,cfg:CF,tasks,weeks:doneWeeks})))toast(T('Файл сохранён'))}
-  catch(e){toast(T('Не удалось сохранить изменения'))}
+function tpBuildLabels(){
+  gLab.textContent='';
+  gLab.setAttribute('class','glab');
+  void gLab.getBoundingClientRect();
+  gLab.setAttribute('class','glab fade');
+  labs=[];
+  if(tpS.mode==='h'){
+    for(let k=0;k<12;k++){
+      labs.push(mkLab(k,k,RO,false,String(k)));
+      labs.push(mkLab(12+k,k,RI,true,String(12+k)));
+    }
+  }else{
+    for(let k=0;k<12;k++)labs.push(mkLab(k*5,k,RO,false,pad(k*5)));
+  }
+}
+function tpTarget(){
+  if(tpS.mode==='h'){const v=tpS.h;return{ang:(v%12)*30,r:v<12?RO:RI}}
+  return{ang:tpS.m*6,r:RO};
+}
+function tpDraw(){
+  const[x,y]=ptAt(angNow,tpEndR);
+  hand.setAttribute('x2',x);hand.setAttribute('y2',y);
+  selC.setAttribute('cx',x);selC.setAttribute('cy',y);
+}
+function tpSyncText(){
+  const hr=tpS.mode==='h';
+  tpH.textContent=pad(tpS.h);tpM.textContent=pad(tpS.m);
+  tpH.classList.toggle('on',hr);tpM.classList.toggle('on',!hr);
+}
+function tpMark(){
+  const cur=tpS.mode==='h'?tpS.h:tpS.m;
+  labs.forEach(l=>l.el.setAttribute('class','lab'+(l.el.classList.contains('in')?' in':'')+(l.v===cur?' sel':'')));
+}
+function tpStep(now){
+  const p=Math.min(1,(now-tpT0)/230),e=1-Math.pow(1-p,3);
+  angNow=tpFrom+(tpTo-tpFrom)*e;tpDraw();
+  if(p<1)tpRaf=requestAnimationFrame(tpStep);else tpRaf=0;
+}
+function tpGoTo(anim){
+  const tg=tpTarget();
+  const d=((tg.ang-angNow)%360+540)%360-180;
+  tpEndR=tg.r;
+  if(!anim){angNow+=d;tpDraw();return}
+  tpFrom=angNow;tpTo=angNow+d;tpT0=performance.now();
+  if(!tpRaf)tpRaf=requestAnimationFrame(tpStep);
+}
+function tpRefresh(anim){tpSyncText();tpMark();tpGoTo(anim)}
+function tpPick(e){
+  const r=tpSvg.getBoundingClientRect(),sc=r.width/240;
+  const dx=(e.clientX-(r.left+r.width/2))/sc,dy=(e.clientY-(r.top+r.height/2))/sc;
+  let a=Math.atan2(dx,-dy)*180/Math.PI;if(a<0)a+=360;
+  if(tpS.mode==='h'){
+    const k=Math.round(a/30)%12,inner=Math.hypot(dx,dy)<TP_MID;
+    tpS.h=inner?12+k:k;
+  }else tpS.m=Math.round(a/6)%60;
+  tpSyncText();tpMark();
+  const tg=tpTarget(),d=((tg.ang-angNow)%360+540)%360-180;
+  angNow+=d;tpEndR=tg.r;tpDraw();
+}
+function openPicker(w){
+  tpS.which=w;
+  const[h,m]=($('#'+w).value||'12:00').split(':').map(Number);
+  tpS.h=h;tpS.m=m;tpS.mode='h';
+  if(tpRaf){cancelAnimationFrame(tpRaf);tpRaf=0}
+  tpStatic();tpBuildLabels();
+  const tg=tpTarget();angNow=tg.ang;tpEndR=tg.r;tpDraw();
+  tpSyncText();tpMark();
+  tpOv.classList.add('on');tpEl.classList.add('on');
+}
+function closePicker(){tpOv.classList.remove('on');tpEl.classList.remove('on')}
+tpSvg.addEventListener('pointerdown',e=>{
+  tpSvg.setPointerCapture(e.pointerId);tpS.drag=true;
+  if(tpRaf){cancelAnimationFrame(tpRaf);tpRaf=0}
+  tpPick(e);
+});
+tpSvg.addEventListener('pointermove',e=>{if(tpS.drag)tpPick(e)});
+const tpUp=()=>{
+  if(!tpS.drag)return;tpS.drag=false;
+  if(tpS.mode==='h'){tpS.mode='m';tpBuildLabels();tpRefresh(true)}
 };
-twoStep('#bImp','Это заменит все данные. Продолжить?',()=>$('#fImp').click());
+tpSvg.addEventListener('pointerup',tpUp);
+tpSvg.addEventListener('pointercancel',tpUp);
+$('#startBtn').onclick=()=>openPicker('start');
+$('#endBtn').onclick=()=>openPicker('end');
+$('#tpH').onclick=()=>{if(tpS.mode!=='h'){tpS.mode='h';tpBuildLabels();tpRefresh(true)}};
+$('#tpM').onclick=()=>{if(tpS.mode!=='m'){tpS.mode='m';tpBuildLabels();tpRefresh(true)}};
+$('#tpCancel').onclick=closePicker;
+tpOv.onclick=closePicker;
+$('#tpOk').onclick=()=>{setTime(tpS.which,pad(tpS.h)+':'+pad(tpS.m));closePicker();validate()};
+
+/* ---------- Меню ⋮ ---------- */
+const menu=$('#menu');
+$('#more').onclick=e=>{e.stopPropagation();menu.classList.toggle('on')};
+document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.classList.remove('on')});
+$('#mSet').onclick=()=>{menu.classList.remove('on');openSettings()};
+$('#mExp').onclick=()=>{menu.classList.remove('on');exportBackup()};
+$('#mImp').onclick=()=>{menu.classList.remove('on');$('#fImp').click()};
+
+/* ---------- Напоминания (пока приложение открыто) ---------- */
+const fired=new Set();
+function checkReminders(){
+  if(!cfg.notif||!('Notification' in window)||Notification.permission!=='granted')return;
+  const n=new Date(),now=n.getHours()*60+n.getMinutes(),k=dkey(n);
+  tasksOn(k).filter(x=>x.rem!=='none').forEach(x=>{
+    const at=mins(x.start)-(+x.rem),id=x.id+'|'+k;
+    if(now>=at&&now<at+2&&!fired.has(id)){
+      fired.add(id);
+      try{new Notification(x.title,{body:`${t('startsAt')} ${x.start}`})}catch(e){}
+    }
+  });
+}
+setInterval(checkReminders,20000);
+function updatePermUI(){
+  const p=!('Notification' in window)?t('permNone'):Notification.permission==='granted'?t('permOk'):Notification.permission==='denied'?t('permNo'):t('permDef');
+  $('#permSt').textContent=p;
+}
+
+/* ---------- Настройки ---------- */
+const settings=$('#settings');
+function applyTheme(){
+  const dark=cfg.theme==='dark'||(cfg.theme==='auto'&&!matchMedia('(prefers-color-scheme: light)').matches);
+  document.documentElement.classList.toggle('light',!dark);
+  document.querySelector('meta[name=theme-color]').content=dark?'#0f0d0c':'#faf6f1';
+}
+function applyAccent(){document.documentElement.style.setProperty('--acc',ACCENTS[cfg.accent])}
+function applyLang(){
+  document.documentElement.lang=cfg.lang;
+  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t)});
+  $('#title').placeholder=t('ph');
+  $('#cTheme').innerHTML=`<option value="auto">${t('themeAuto')}</option><option value="dark">${t('themeDark')}</option><option value="light">${t('themeLight')}</option>`;
+}
+function syncSettings(){
+  $('#cLang').value=cfg.lang;$('#cTheme').value=cfg.theme;
+  $('#cStart').innerHTML=FIRST_ORDER.map(g=>`<button class="chip${cfg.start===g?' on':''}" data-g="${g}">${WSHORT[cfg.lang][(g+6)%7]}</button>`).join('');
+  $('#cSat').setAttribute('aria-checked',cfg.showSat);
+  $('#cSun').setAttribute('aria-checked',cfg.showSun);
+  $('#cNotif').setAttribute('aria-checked',cfg.notif);
+  $('#cCopy').setAttribute('aria-checked',cfg.copy);
+  $('#cAcc').innerHTML=ACCENTS.map((c,i)=>`<button class="chip${i===cfg.accent?' on':''}" style="background:${c};min-width:42px;padding:0" data-a="${i}" aria-label="${i+1}"></button>`).join('');
+  $('#cDur').innerHTML=DURS.map(n=>`<option value="${n}">${n} ${t('minutes')}</option>`).join('');
+  $('#cDur').value=String(cfg.dur);
+  $('#cDRem').innerHTML=REMS.map(r=>`<option value="${r}">${t(REM_KEY[r])}</option>`).join('');
+  $('#cDRem').value=cfg.drem;
+  $('#cDcol').innerHTML=PALETTE.map((c,i)=>`<button class="chip${i===cfg.dcol?' on':''}" style="background:${c};min-width:42px;padding:0" data-d="${i}" aria-label="${i+1}"></button>`).join('');
+  updatePermUI();
+  updateStorageUI();
+}
+/* Любое изменение настроек: пересобираем дни (с учётом выходных), сохраняем выбранный день */
+function applyAll(keepKey){
+  applyLang();applyTheme();applyAccent();
+  const key=keepKey||dkey(DAYS[sel]||TODAY);
+  buildDays();
+  sel=idxFrom(parseKey(key));
+  createPages();renderAll();updateHeader();
+  stripFirst=null;paintStrip(sel);
+  syncSettings();
+  requestAnimationFrame(centerNow);
+}
+function change(k,v){cfg[k]=v;sanitizeCfg();saveCfg();applyAll(dkey(DAYS[sel]))}
+function openSettings(){syncSettings();settings.classList.add('on')}
+const mq=matchMedia('(prefers-color-scheme: light)');
+if(mq.addEventListener)mq.addEventListener('change',()=>{if(cfg.theme==='auto')applyTheme()});
+$('#gear').onclick=openSettings;
+$('#sback').onclick=()=>settings.classList.remove('on');
+$('#cLang').onchange=e=>change('lang',e.target.value);
+$('#cTheme').onchange=e=>change('theme',e.target.value);
+$('#cStart').onclick=e=>{const b=e.target.closest('[data-g]');if(b)change('start',+b.dataset.g)};
+$('#cSat').onclick=()=>change('showSat',!cfg.showSat);
+$('#cSun').onclick=()=>change('showSun',!cfg.showSun);
+$('#cNotif').onclick=()=>{change('notif',!cfg.notif);if(cfg.notif)askNotifPermission()};
+$('#bPerm').onclick=()=>{
+  if(!('Notification' in window)){updatePermUI();toast(t('noNotif'));return}
+  Notification.requestPermission().then(updatePermUI).catch(()=>updatePermUI());
+};
+$('#cAcc').onclick=e=>{const b=e.target.closest('[data-a]');if(b)change('accent',+b.dataset.a)};
+$('#cDur').onchange=e=>change('dur',+e.target.value);
+$('#cDRem').onchange=e=>change('drem',e.target.value);
+$('#cDcol').onclick=e=>{const b=e.target.closest('[data-d]');if(b)change('dcol',+b.dataset.d)};
+$('#cCopy').onclick=()=>change('copy',!cfg.copy);
+
+function exportBackup(){
+  const blob=new Blob([JSON.stringify({app:'planner',v:5,cfg,tasks,weeks:doneWeeks},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`planner-backup-${dkey(new Date())}.json`;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast(t('saved'));
+}
+$('#bExp').onclick=exportBackup;
+confirmBtn($('#bImp'),t('loadSure'),()=>$('#fImp').click());
 $('#fImp').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   try{
     const d=JSON.parse(await f.text());
-    tasks=cleanTasks(d.tasks);
-    doneWeeks=[...new Set([...(Array.isArray(d.weeks)?d.weeks:[]).filter(w=>ISO.test(w)),...tasks.map(t=>t.week)])];
-    saveTasks();
-    if(d.cfg&&typeof d.cfg==='object'){CF={...CF0,...d.cfg};fixCF();saveCF()}
-    applyCfg();await refreshView();toast(T('Данные загружены'));
-  }catch(err){toast(T('Не удалось прочитать файл'))}
+    const list=Array.isArray(d)?d:(d.tasks||[]);
+    tasks=sanitizeTasks(list);
+    if(d.cfg&&typeof d.cfg==='object'){cfg={...DEFAULT_CFG,...d.cfg};sanitizeCfg()}
+    doneWeeks=Array.isArray(d.weeks)?d.weeks.filter(w=>typeof w==='string'&&ISO.test(w)):[];
+    saveTasks();saveCfg();saveWeeks();applyAll(dkey(DAYS[sel]));ensureAround(sel);toast(t('loaded'));
+  }catch(err){toast(t('readErr'))}
 };
-twoStep('#bWipe','Точно удалить всё?',async()=>{
-  try{tasks=[];doneWeeks=[];saveTasks();await refreshView();toast(T('Все данные удалены'))}catch(e){toast(T('Не удалось сохранить изменения'))}
-});
-
-/* ---------- Напоминания (пока приложение открыто) ---------- */
-const fired=new Set();
-setInterval(()=>{
-  if(!CF.notif||!('Notification' in window)||Notification.permission!=='granted'||$('#tp').classList.contains('on'))return;
-  const n=new Date(),nm=n.getHours()*60+n.getMinutes(),dk=key(n);
-  tasks.filter(t=>t.date===dk&&!t.off).forEach(t=>[['start',t.rs],['end',t.re]].forEach(([f,r])=>{
-    if(r==='none'||r==null)return;
-    const at=tm(t[f])-(+r),id=t.id+f+dk;
-    if(nm>=at&&nm<at+2&&!fired.has(id)){fired.add(id);try{new Notification(t.title,{body:`${f==='start'?T('Начало'):T('Окончание')} ${t[f]}`})}catch(e){}}
-  }));
-},20000);
+function updateWipeBtn(){$('#bWipe').disabled=$('#wipeIn').value.trim().toUpperCase()!==t('confirmWord')}
+$('#wipeIn').addEventListener('input',updateWipeBtn);
+$('#bWipe').onclick=()=>{if($('#wipeIn').value.trim().toUpperCase()===t('confirmWord'))clearAllData()};
 
 /* ---------- Запуск ---------- */
 (async()=>{
-  applyCfg();
-  syncSettings();
-  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-  try{ensureFor(cur);ensureWeek(wk(today()))}catch(e){}
-  buildTrack(cur);chrome(0);
-  track.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.22,.8,.2,1)'});
-  if(!storageOk)toast(T('Хранилище недоступно: задачи не сохранятся после закрытия'));
+  await loadData();
+  applyAll(dkey(TODAY));
+  ensureAround(sel);
+  renderAll();
+  paintStrip(sel);
+  centerNow();
+  requestAnimationFrame(centerNow);
+  if(navigator.storage&&navigator.storage.persist){
+    try{persisted=await navigator.storage.persist()}catch(e){persisted=false}
+    updateStorageUI();
+  }
+  if(storeMode==='none')toast(t('storeBad'));
 })();
-/* Принудительное сохранение при закрытии вкладки или приложения */
-window.addEventListener('beforeunload',()=>saveTasks(true));
-window.addEventListener('pagehide',()=>saveTasks(true));
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveTasks(true)});
+/* Страховка: сохраняем при уходе со страницы. Ничего не очищаем. */
+window.addEventListener('pagehide',()=>{persistAll(true)});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persistAll(true)});
 </script>
 </body>
 </html>
